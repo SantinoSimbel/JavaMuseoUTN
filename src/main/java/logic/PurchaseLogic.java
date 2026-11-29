@@ -27,6 +27,10 @@ public class PurchaseLogic {
 	    user.setId(newPur.getUserId());
 	    user = userDao.search(user);
 	    
+	    if (user == null) {
+	        throw new Exception("El usuario no existe.");
+	    }
+	    
 	    if ("admin".equals(user.getRole())) {
 	        throw new Exception("Una cuenta de administrador no puede comprar entradas.");
 	    }
@@ -34,6 +38,10 @@ public class PurchaseLogic {
 	    Presentation pre = new Presentation();
 	    pre.setId(newPur.getPresentationId());
 	    pre = preDao.search(pre);
+	    
+	    if (pre == null) {
+	        throw new Exception("La presentación seleccionada no existe.");
+	    }
 	    
 	    if ("Terminado".equals(pre.getStatus())) {
 	        throw new Exception("No pueden comprarse entradas para una presentacion terminada.");

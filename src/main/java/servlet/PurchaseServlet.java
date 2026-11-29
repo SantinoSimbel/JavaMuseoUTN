@@ -77,27 +77,45 @@ public class PurchaseServlet extends HttpServlet {
 			
 			 
 		} catch (Exception e) {
+			String msg;
+			
+			if (e instanceof NumberFormatException) {
+				msg = "El id de presentacion o la cantidad no son datos numericos validos.";
+			} else {
+				//mensaje desde donde se origino el error
+				msg = e.getMessage(); 
+			}
+			
 			//buscamos los datos necesarios para que details se vuelva a rellenar bien
 			PresentationLogic preLogic = new PresentationLogic();
 			Presentation pre = new Presentation();
 			pre.setId(newPur.getPresentationId());
 
-			try {
-				pre = preLogic.getPresentation(pre);
-			} catch (Exception e2) {}
-
-			
 			PurchaseDAO purDAO = new PurchaseDAO();
 			Purchase pur  = new Purchase();
 			
 			pur.setUserId(userDTO.getId());
 			pur.setPresentationId(pre.getId());
 			
-			pur = purDAO.searchByUserAndPresentation(pur);
+			try {
+				pre = preLogic.getPresentation(pre);
+				pur = purDAO.searchByUserAndPresentation(pur);
+				
+			} catch (Exception e2) {
+				// si falla la recarga de datos, seguimos igual para mostrar el error original de la compra
+			}
+			
+			// si id de presentación es invalido o inexistente volvemos al listado con el error
+			if (pre == null || pre.getStatus() == null) {
+				//session para no volver a buscar todos los datos necesarios para mostar la userList
+				session.setAttribute("purchaseErrorMessage", msg);
+				response.sendRedirect("PresentationServlet?operation=userList");
+				return;
+			}
 			
 			request.setAttribute("onePresentation", pre);
 			request.setAttribute("onePurchase", pur);
-			request.setAttribute("purchaseErrorMessage", e.getMessage());
+			request.setAttribute("purchaseErrorMessage", msg);
 
 			request.getRequestDispatcher("/WEB-INF/presentation/detail.jsp").forward(request,response);
 			return;

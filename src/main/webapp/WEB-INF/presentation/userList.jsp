@@ -11,6 +11,11 @@
     	LinkedList<Presentation> presentationList = (LinkedList<Presentation>) request.getAttribute("allPresentations");
     	String currentStatus = request.getParameter("status");
 		String errorMessage = (String) request.getAttribute("errorMessage");
+		
+		if (errorMessage == null) {
+			errorMessage = (String) session.getAttribute("purchaseErrorMessage");
+			session.removeAttribute("purchaseErrorMessage");
+		}
     %>
 </head>
 <body>

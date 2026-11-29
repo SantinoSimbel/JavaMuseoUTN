@@ -16,7 +16,7 @@ public class PurchaseDAO {
 
 	private DbConnection db = new DbConnection();
 	
-	public Purchase searchByUserAndPresentation(Purchase p){
+	public Purchase searchByUserAndPresentation(Purchase p) throws Exception{
 		
 		PreparedStatement stmt = null;
 		ResultSet rs = null;
@@ -44,7 +44,7 @@ public class PurchaseDAO {
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
 		} finally {
 			try {
 				if(rs != null)rs.close();
@@ -56,7 +56,7 @@ public class PurchaseDAO {
 		}
 	}
 	
-	public LinkedList<Purchase> searchAllNotFinishedByUser(User u){
+	public LinkedList<Purchase> searchAllNotFinishedByUser(User u) throws Exception{
 		
 		LinkedList<Purchase> purchases = new LinkedList<>();
 		
@@ -93,7 +93,7 @@ public class PurchaseDAO {
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
 		} finally {
 			try {
 				if(rs != null)
@@ -148,7 +148,7 @@ public class PurchaseDAO {
 			}
 		}
 	
-	public LinkedList<PurchasePresentationDTO> searchAllByUser(User user){
+	public LinkedList<PurchasePresentationDTO> searchAllByUser(User user) throws Exception{
 		
 		PreparedStatement stmt = null;
 		ResultSet rs = null;
@@ -207,7 +207,7 @@ public class PurchaseDAO {
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
 		} finally {
 			try {
 				if(rs != null)rs.close();
@@ -350,42 +350,50 @@ public class PurchaseDAO {
 	                e.addSuppressed(rollbackError); //addSuppressed lo guarda como error secundario
 	            }
 	        }
-
+	        
+	        if (e instanceof SQLException) {
+	        	throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
+	        }
 	        throw e; //al mandarlo asi en vez de con e.printStackTrace() el error se propaga a las otras capas, por lo que puedo recuperarlo y mostrarlo.
 	    } finally {
 	    	try {
-	    		if(stmtSelectPresentations != null) {
-	    			stmtSelectPresentations.close();
-	    		}
+	    		
 	    		if (rsSelectPresentations != null) {
 	    			rsSelectPresentations.close();
 	    		}
 	    		
-	    		if(stmtTicketsSold != null) {
-	    			stmtTicketsSold.close();
+	    		if(stmtSelectPresentations != null) {
+	    			stmtSelectPresentations.close();
 	    		}
 	    		
 	    		if (rsTicketsSold != null) {
 	    			rsTicketsSold.close();
 	    		}
 	    		
+	    		if(stmtTicketsSold != null) {
+	    			stmtTicketsSold.close();
+	    		}
+
 	    		if(stmtSavePurchase != null) {
 	    			stmtSavePurchase.close();
 	    		}
 
-	    		if(stmtCheckPreviousPurchase != null) {
-	    			stmtCheckPreviousPurchase.close();
-	    		}
-	    		
 	    		if(rsCheckPreviousPurchase != null) {
 	    			rsCheckPreviousPurchase.close();
+	    		}
+	    		
+	    		
+	    		if(stmtCheckPreviousPurchase != null) {
+	    			stmtCheckPreviousPurchase.close();
 	    		}
 	    		
 	    		if(stmtUpdatePurchase != null) {
 	    			stmtUpdatePurchase.close();
 	    		}
 	    			    			
-	    		conn.setAutoCommit(true);
+	    		if (conn != null) {
+	    			conn.setAutoCommit(true);
+	    		}
 	    		db.releaseConnection();
 	    		
 	    	} catch (SQLException e) {
