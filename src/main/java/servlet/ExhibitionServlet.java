@@ -119,6 +119,9 @@ public class ExhibitionServlet extends HttpServlet {
 	//GETONE
 	public void getOneExhibition(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		//para saber a que link volver al apretar el boton de volver
+		String from =request.getParameter("from");
+		
 		ExhibitionLogic exLogic = new ExhibitionLogic();
 		
 		Exhibition ex = new Exhibition();
@@ -142,6 +145,7 @@ public class ExhibitionServlet extends HttpServlet {
 		
 		
 		request.setAttribute("oneExhibition", ex);
+		request.setAttribute("from", from);
 		request.getRequestDispatcher("/WEB-INF/exhibition/detail.jsp").forward(request,response);
 
 	}

@@ -22,6 +22,7 @@
 		
 		String errorMessage = (String) request.getAttribute("errorMessage");
 		
+		boolean openPurchases = "purchases".equals(request.getParameter("tab"));
 	%>
 </head>
 <body>
@@ -45,9 +46,9 @@
 		<!-- Pestañas -->
         <ul class="nav nav-tabs mb-3">
             <li class="nav-item">
-                <button class="nav-link active text-dark"
+                <button class="nav-link text-dark <%= !openPurchases ? "active" : "" %>"
                         data-bs-toggle="tab"
-                        data-bs-target="#datos"
+                        data-bs-target="#misDatos"
                         type="button">
                     Mis datos
                 </button>
@@ -55,9 +56,9 @@
             
             <%if(!"admin".equals(user.getRole())){ %>
 	            <li class="nav-item">
-	                <button class="nav-link text-dark"
+	                <button class="nav-link text-dark <%= openPurchases ? "active" : "" %>"
 	                        data-bs-toggle="tab"
-	                        data-bs-target="#compras"
+	                        data-bs-target="#misCompras"
 	                        type="button">
 	                    Mis compras
 	                </button>
@@ -69,7 +70,7 @@
 		 <div class="tab-content">
 		 
 		 	<!-- Pestaña Mis datos -->
-		 	<div class="tab-pane fade show active" id="datos">
+		 	<div class="tab-pane fade show <%= !openPurchases ? "show active" : "" %>" id="misDatos">
 		 		<p class="text-muted mb-2">
                     Modifique los datos que quiera editar:
                 </p>
@@ -136,7 +137,7 @@
 		 	
 		 	<%if(!"admin".equals(user.getRole())){ %>
 	            <!-- Pestaña Mis compras -->
-	            <div class="tab-pane fade" id="compras">
+	            <div class="tab-pane fade <%= openPurchases ? "show active" : "" %>" id="misCompras">
 	            	<p class="text-muted mb-2">
 	                    Seleccione una compra para ir a su presentacion:
 	                </p>
@@ -153,7 +154,7 @@
 			                    <div class="card w-100 shadow-sm">
 			                        <!-- Contenido de la tarjeta -->
 			                        <div class="card-body d-flex flex-column">
-				                        <a href="PresentationServlet?operation=detail&id=<%=purPreDTO.getPresentation().getId()%>"
+				                        <a href="PresentationServlet?operation=detail&id=<%=purPreDTO.getPresentation().getId()%>&from=purchases"
 				                        	class="text-decoration-none text-reset d-flex flex-column flex-grow-1">
 				                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
 				                                <h5 class="card-title mb-0">
