@@ -25,6 +25,8 @@
     	if (errorMessage == null) {
     		errorMessage = reviewErrorMessage;
     	}
+    	
+    	String from = (String) request.getAttribute("from");
     %>
 </head>
 
@@ -39,7 +41,17 @@
 		<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-2">
     		<h1><%= pre.getTitle() %></h1>
     		<div class="d-flex gap-2 ms-sm-auto">
-        		<a href="PresentationServlet?operation=userList" class="btn btn-secondary text-nowrap text-center"> Regresar </a>
+	    		<%
+	    			//Para que el boton vuelva a la pagina de donde vino
+	    			String backUrl = "PresentationServlet?operation=userList";
+	    		
+	    			if ("index".equals(from)){
+	    				backUrl = request.getContextPath() + "/";
+	    			} else if ("purchases".equals(from)){
+	    				backUrl = "UserServlet?operation=edit&tab=purchases";
+	    			}
+	    		%>
+        		<a href="<%=backUrl%>" class="btn btn-secondary text-nowrap text-center"> Regresar </a>
     		</div>
 		</div>
 		
