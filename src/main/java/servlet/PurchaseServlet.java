@@ -116,6 +116,7 @@ public class PurchaseServlet extends HttpServlet {
 			request.setAttribute("onePresentation", pre);
 			request.setAttribute("onePurchase", pur);
 			request.setAttribute("purchaseErrorMessage", msg);
+			request.setAttribute("from", request.getParameter("from"));
 
 			request.getRequestDispatcher("/WEB-INF/presentation/detail.jsp").forward(request,response);
 			return;
