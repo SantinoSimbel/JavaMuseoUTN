@@ -1,6 +1,7 @@
 package logic;
 
 import entities.Review;
+import entities.User;
 import entities.Presentation;
 import entities.Purchase;
 import data.PurchaseDAO;
@@ -22,10 +23,13 @@ public class ReviewLogic {
     		throw new Exception("No es posible realizar reseñas a presentaciones no terminadas.");
 		}
 		
+		User u = new User();
+		u.setId(idUser);
+		
 		Purchase pur = new Purchase();
 		
-		pur.setUserId(idUser);
-		pur.setPresentationId(idPre);
+		pur.setUser(u);
+		pur.setPresentation(pre);
 		
 		if (purDao.searchByUserAndPresentation(pur) == null) {
     		throw new Exception("No es posible realizar reseñas si no ha participado de la presentación (realizando una compra).");

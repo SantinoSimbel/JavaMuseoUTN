@@ -20,6 +20,7 @@ import entities.Item;
 import entities.Presentation;
 import entities.Purchase;
 import entities.Review;
+import entities.User;
 import entities.UserSessionDTO;
 import logic.PresentationLogic;
 
@@ -151,12 +152,15 @@ public class PresentationServlet extends HttpServlet {
 			
 			if (userDTO != null) {
 				
-				PurchaseDAO purDAO = new PurchaseDAO();
-				pur = new Purchase();
-				pur.setUserId(userDTO.getId());
-				pur.setPresentationId(pre.getId());
-				pur = purDAO.searchByUserAndPresentation(pur);
+				User u = new User();
+				u.setId(userDTO.getId());
 				
+				pur = new Purchase();
+				pur.setUser(u);
+				pur.setPresentation(pre);
+				
+				PurchaseDAO purDAO = new PurchaseDAO();
+				pur = purDAO.searchByUserAndPresentation(pur);
 				
 				ReviewDAO revDAO = new ReviewDAO();
 				rev = new Review();

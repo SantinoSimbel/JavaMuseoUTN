@@ -14,6 +14,7 @@ import logic.PresentationLogic;
 import data.PurchaseDAO;
 import entities.Presentation;
 import entities.Purchase;
+import entities.User;
 import entities.UserSessionDTO;
 import logic.PurchaseLogic;
 
@@ -61,21 +62,25 @@ public class PurchaseServlet extends HttpServlet {
 		HttpSession session = request.getSession(false);
 	    UserSessionDTO userDTO = (UserSessionDTO) session.getAttribute("user");   
 	    
+	    User u = new User();
+		u.setId(userDTO.getId());
+		
+		Presentation pr = new Presentation();
+		
 		Purchase newPur = new Purchase();
-		
-		newPur.setUserId(userDTO.getId());
-		
+		newPur.setUser(u);
+	    
 		PurchaseLogic logic = new PurchaseLogic();
 		
 		try {
-			newPur.setPresentationId(Integer.parseInt(request.getParameter("presentationId")));
+			pr.setId(Integer.parseInt(request.getParameter("presentationId")));
+			newPur.setPresentation(pr);
+			
 			//quantity son las nuevas entradas que va a comprar
 			newPur.setQuantity(Integer.parseInt(request.getParameter("quantity")));
 			
-			
 			logic.addPurchase(newPur);
 			
-			 
 		} catch (Exception e) {
 			String msg;
 			
@@ -88,17 +93,16 @@ public class PurchaseServlet extends HttpServlet {
 			
 			//buscamos los datos necesarios para que details se vuelva a rellenar bien
 			PresentationLogic preLogic = new PresentationLogic();
-			Presentation pre = new Presentation();
-			pre.setId(newPur.getPresentationId());
-
+			
 			PurchaseDAO purDAO = new PurchaseDAO();
 			Purchase pur  = new Purchase();
 			
-			pur.setUserId(userDTO.getId());
-			pur.setPresentationId(pre.getId());
+			pur.setUser(u);
+			pur.setPresentation(pr);
 			
+			Presentation pre = new Presentation();
 			try {
-				pre = preLogic.getPresentation(pre);
+				pre = preLogic.getPresentation(pr);
 				pur = purDAO.searchByUserAndPresentation(pur);
 				
 			} catch (Exception e2) {
