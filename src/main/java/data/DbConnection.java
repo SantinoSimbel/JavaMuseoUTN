@@ -1,46 +1,98 @@
+
 package data;
 
-import java.sql.*; //como vamos a usar muchos mejor el *
+import java.sql.*;
 
 public class DbConnection {
-	private String driver = "com.mysql.cj.jdbc.Driver";
-	private String host = "localhost";
-	private String port = "3306";
-	private String user = "java";
-	private String password = "himitsu";
-	private String db = "javaMuseoUTN";
 
-	private Connection conn = null;
+    private String driver = "com.mysql.cj.jdbc.Driver";
 
-	public DbConnection() {
-		// registrar el driver de conexion
-		try {
-			Class.forName(driver);
-		} catch (ClassNotFoundException e) {
-			e.printStackTrace();
-		}
-	}
+    private String host;
+    private String port;
+    private String user;
+    private String password;
+    private String db;
 
-	// para abrir la conexion:
-	public Connection getConnection() {
-		try {
-			if (conn == null || conn.isClosed()) {// la crea solo si la conexion no existe o si esta cerrada
-				conn = DriverManager.getConnection("jdbc:mysql://" + host + ":" + port + "/" + db + "?useUnicode=true&characterEncoding=UTF-8", user, password);
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return conn;
-	}
+    private Connection conn = null;
 
-	public void releaseConnection() {
-		try {
-			if (conn != null && !conn.isClosed()) {
-				conn.close();
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-	}
+    public DbConnection() {
 
+        // registramos el driver JDBC
+        try {
+            Class.forName(driver);
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException("No se encontró el driver MySQL", e);
+        }
+
+        // detectamos si estamos utilizando una configuración remota
+        String remoteHost = System.getenv("DB_HOST");
+
+        if (remoteHost != null && !remoteHost.isBlank()) {
+            // configuración de produccion
+            host = remoteHost;
+            port = getRequiredEnv("DB_PORT", "3306");
+            user = getRequiredEnv("DB_USER", null);
+            password = getRequiredEnv("DB_PASSWORD", null);
+            db = getRequiredEnv("DB_NAME", null);
+
+        } else {
+            // configuración de desarrollo
+            host = "localhost";
+            port = "3306";
+            user = "java";
+            password = "himitsu";
+            db = "javaMuseoUTN";
+
+        }
+    }
+
+    
+    
+    // metodo auxiliar para obtener una variable de entorno obligatoria
+    private String getRequiredEnv(String name, String defaultValue) {
+
+        String value = System.getenv(name);
+
+        if (value == null || value.isBlank()) {
+            if (defaultValue != null) {
+                return defaultValue;
+            }
+            throw new IllegalStateException( "Falta configurar la variable de entorno: " + name );
+        }
+        return value;
+    }
+
+    
+    
+    
+    // abrir la conexión
+    public Connection getConnection() {
+
+        try {
+            if (conn == null || conn.isClosed()) {
+                String url = "jdbc:mysql://" + host + ":" + port + "/" + db + "?useUnicode=true&characterEncoding=UTF-8";
+                conn = DriverManager.getConnection(url, user, password);
+            }
+            
+        } catch (SQLException e) {
+            System.err.println("Error al conectar con MySQL:");
+            e.printStackTrace();
+        }
+        return conn;
+    }
+
+    
+    
+    // liberar la conexión
+    public void releaseConnection() {
+        try {
+            if (conn != null && !conn.isClosed()) {
+                conn.close();
+            }
+            
+        } catch (SQLException e) {
+            System.err.println("Error al cerrar la conexión MySQL:");
+            e.printStackTrace();
+        }
+    }
 }
