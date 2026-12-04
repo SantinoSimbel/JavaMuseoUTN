@@ -67,15 +67,16 @@
                         <% for (Item item : itemList) { %>
                             <div class="carousel-card d-flex">
                                 <div class="card h-100 shadow-sm border rounded w-100 d-flex flex-column position-relative">
-
-                                    <% if (item.getCategory() != null) { %>
-                                        <div class="position-absolute top-0 end-0 m-3 z-2">
-                                            <span class="badge bg-secondary"><%= item.getCategory().getName() %></span>
-                                        </div>
-                                    <% } %>
+                                
+                                    	<% if (item.getCategory() != null) { %>
+                                        	<div class="d-flex justify-content-end px-3 pt-3">
+                                            	<span class="badge bg-secondary"><%= item.getCategory().getName() %></span>
+                                        	</div>
+                                    	<% } %>
+                                   
 
                                     <div class="card-body d-flex flex-column text-start p-3">
-                                        <h5 class="fw-bold mb-3 text-dark pe-5"><%= item.getName() %></h5>
+                                        <h5 class="fw-bold mb-3 text-dark text-center"><%= item.getName() %></h5>
 
                                         <div class="text-center my-2">
                                             <img src="<%= item.getPicture() %>"
