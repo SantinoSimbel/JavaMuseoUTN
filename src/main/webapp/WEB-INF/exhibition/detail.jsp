@@ -14,6 +14,8 @@
     <% 
     	Exhibition ex = (Exhibition) request.getAttribute("oneExhibition"); 
    		String errorMessage = (String) request.getAttribute("errorMessage");
+   		
+   		String from = (String) request.getAttribute("from");
     %>
     
 </head>
@@ -28,7 +30,15 @@
 
 		<div class="d-flex justify-content-between align-items-center gap-2 mb-2">
     		<h1><%= ex.getTitle() %></h1>
-    		<a href="ExhibitionServlet?operation=userList" class="btn btn-secondary text-nowrap"> Regresar </a>
+			<%
+	    		//Para que el boton vuelva a la pagina de donde vino
+	    		String backUrl = "ExhibitionServlet?operation=userList";
+	    		
+	    		if ("index".equals(from)){
+	    			backUrl = request.getContextPath() + "/";
+	    		}
+	    		%>
+    		<a href="<%=backUrl%>" class="btn btn-secondary text-nowrap"> Regresar </a>
 		</div>
         
         <!-- Mensajes de error -->

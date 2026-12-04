@@ -3,22 +3,22 @@ package entities;
 import java.math.BigDecimal;
 
 public class Purchase {
-	private int userId;
-	private int presentationId;
+	private User user;
+	private Presentation presentation;
 	private int quantity;
 	private BigDecimal  totalPrice;
 	
-	public int getUserId() {
-		return userId;
+	public User getUser() {
+		return user;
 	}
-	public void setUserId(int userId) {
-		this.userId = userId;
+	public void setUser(User user) {
+		this.user = user;
 	}
-	public int getPresentationId() {
-		return presentationId;
+	public Presentation getPresentation() {
+		return presentation;
 	}
-	public void setPresentationId(int presentationId) {
-		this.presentationId = presentationId;
+	public void setPresentation(Presentation presentation) {
+		this.presentation = presentation;
 	}
 	public int getQuantity() {
 		return quantity;
@@ -32,6 +32,8 @@ public class Purchase {
 	public void setTotalPrice(BigDecimal totalPrice) {
 		this.totalPrice = totalPrice;
 	}
+	
+
 	
 	
 }

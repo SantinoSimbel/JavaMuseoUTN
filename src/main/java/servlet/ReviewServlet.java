@@ -81,6 +81,9 @@ public class ReviewServlet extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		UserSessionDTO userDTO = (UserSessionDTO) session.getAttribute("user");
 		int idPre = 0;
+		
+		String from = request.getParameter("from");
+		String extraFrom = (from != null && !from.isEmpty()) ? "&from=" + from : "";
 
 		try {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
@@ -98,8 +101,8 @@ public class ReviewServlet extends HttpServlet {
 		} catch (Exception e) {
 			session.setAttribute("reviewErrorMessage", e.getMessage());
 		}
-
-		response.sendRedirect("PresentationServlet?operation=detail&id=" + idPre);
+		
+		response.sendRedirect("PresentationServlet?operation=detail&id=" + idPre +extraFrom);
 	}
 
 
@@ -113,6 +116,9 @@ public class ReviewServlet extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		UserSessionDTO userDTO = (UserSessionDTO) session.getAttribute("user");
 		int idPre = 0;
+		
+		String from = request.getParameter("from");
+		String extraFrom = (from != null && !from.isEmpty()) ? "&from=" + from : "";
 
 		try {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
@@ -133,7 +139,7 @@ public class ReviewServlet extends HttpServlet {
 			session.setAttribute("reviewErrorMessage", e.getMessage());
 		}
 
-		response.sendRedirect("PresentationServlet?operation=detail&id=" + idPre);
+		response.sendRedirect("PresentationServlet?operation=detail&id=" + idPre + extraFrom);
 	}
 
 	
@@ -148,6 +154,9 @@ public class ReviewServlet extends HttpServlet {
 		HttpSession session = request.getSession(false);
 		UserSessionDTO userDTO = (UserSessionDTO) session.getAttribute("user");
 		int idPre = 0;
+		
+		String from = request.getParameter("from");
+		String extraFrom = (from != null && !from.isEmpty()) ? "&from=" + from : "";
 
 		try {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
@@ -162,7 +171,7 @@ public class ReviewServlet extends HttpServlet {
 			session.setAttribute("reviewErrorMessage", e.getMessage());
 		}
 
-		response.sendRedirect("PresentationServlet?operation=detail&id=" + idPre);
+		response.sendRedirect("PresentationServlet?operation=detail&id=" + idPre + extraFrom);
 	}
 
 }

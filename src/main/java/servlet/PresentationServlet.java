@@ -16,11 +16,11 @@ import javax.servlet.http.HttpSession;
 import data.ItemDAO;
 import data.PurchaseDAO;
 import data.ReviewDAO;
-import logic.ReviewLogic;
 import entities.Item;
 import entities.Presentation;
 import entities.Purchase;
 import entities.Review;
+import entities.User;
 import entities.UserSessionDTO;
 import logic.PresentationLogic;
 
@@ -128,6 +128,9 @@ public class PresentationServlet extends HttpServlet {
 	//GETONE
 	public void getOnePresentation(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
+		//para saber a que link volver al apretar el boton de volver
+		String from =request.getParameter("from");
+		
 		PresentationLogic preLog = new PresentationLogic();
 		Presentation pre = new Presentation();
 		Purchase pur = null;
@@ -149,12 +152,15 @@ public class PresentationServlet extends HttpServlet {
 			
 			if (userDTO != null) {
 				
-				PurchaseDAO purDAO = new PurchaseDAO();
-				pur = new Purchase();
-				pur.setUserId(userDTO.getId());
-				pur.setPresentationId(pre.getId());
-				pur = purDAO.searchByUserAndPresentation(pur);
+				User u = new User();
+				u.setId(userDTO.getId());
 				
+				pur = new Purchase();
+				pur.setUser(u);
+				pur.setPresentation(pre);
+				
+				PurchaseDAO purDAO = new PurchaseDAO();
+				pur = purDAO.searchByUserAndPresentation(pur);
 				
 				ReviewDAO revDAO = new ReviewDAO();
 				rev = new Review();
@@ -172,10 +178,10 @@ public class PresentationServlet extends HttpServlet {
 	        return;
 	    }
 				
-		
 		request.setAttribute("onePresentation", pre);
 		request.setAttribute("onePurchase", pur);
 		request.setAttribute("oneReview", rev);
+		request.setAttribute("from", from);
 		request.getRequestDispatcher("/WEB-INF/presentation/detail.jsp").forward(request,response);
 
 	}

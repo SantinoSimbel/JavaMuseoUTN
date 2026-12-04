@@ -25,6 +25,8 @@
     	if (errorMessage == null) {
     		errorMessage = reviewErrorMessage;
     	}
+    	
+    	String from = (String) request.getAttribute("from");
     %>
 </head>
 
@@ -39,7 +41,17 @@
 		<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-2">
     		<h1><%= pre.getTitle() %></h1>
     		<div class="d-flex gap-2 ms-sm-auto">
-        		<a href="PresentationServlet?operation=userList" class="btn btn-secondary text-nowrap text-center"> Regresar </a>
+	    		<%
+	    			//Para que el boton vuelva a la pagina de donde vino
+	    			String backUrl = "PresentationServlet?operation=userList";
+	    		
+	    			if ("index".equals(from)){
+	    				backUrl = request.getContextPath() + "/";
+	    			} else if ("purchases".equals(from)){
+	    				backUrl = "UserServlet?operation=edit&tab=purchases";
+	    			}
+	    		%>
+        		<a href="<%=backUrl%>" class="btn btn-secondary text-nowrap text-center"> Regresar </a>
     		</div>
 		</div>
 		
@@ -186,6 +198,8 @@
 							<!-- Formulario principal con los inputs -->
 							<form action="ReviewServlet" method="POST" id="reviewForm">
 							
+								<input type="hidden" name="from" value="<%= from != null ? from : "" %>">
+								
 								<input type="hidden" name="operation" value="<%= rev != null ? "update" : "add" %>">
 								<input type="hidden" name="presentationId" value="<%= pre.getId() %>">
 								
@@ -234,6 +248,8 @@
 								<!-- Formulario independiente para eliminar (queda al lado) -->
 								<% if (rev != null) { %>
 									<form action="ReviewServlet" method="POST" class="m-0" onsubmit="return confirm('¿Estás seguro de eliminar tu reseña?');">
+										<input type="hidden" name="from" value="<%= from != null ? from : "" %>">
+										
 										<input type="hidden" name="operation" value="delete">
 										<input type="hidden" name="presentationId" value="<%= pre.getId() %>">
 										<button type="submit" class="btn btn-danger">
@@ -332,6 +348,8 @@
 			 						<%= purchaseErrorMessage %>
 								</div>
 							<%}%>
+							
+							<input type="hidden" name="from" value="<%= from != null ? from : "" %>">
 							
 			            	<input type="hidden" name="operation" value="buy">
 				            <input type="hidden" name="presentationId" value="<%= pre.getId() %>">

@@ -14,6 +14,7 @@ import logic.PresentationLogic;
 import data.PurchaseDAO;
 import entities.Presentation;
 import entities.Purchase;
+import entities.User;
 import entities.UserSessionDTO;
 import logic.PurchaseLogic;
 
@@ -61,43 +62,65 @@ public class PurchaseServlet extends HttpServlet {
 		HttpSession session = request.getSession(false);
 	    UserSessionDTO userDTO = (UserSessionDTO) session.getAttribute("user");   
 	    
+	    User u = new User();
+		u.setId(userDTO.getId());
+		
+		Presentation pr = new Presentation();
+		
 		Purchase newPur = new Purchase();
-		
-		newPur.setUserId(userDTO.getId());
-		
+		newPur.setUser(u);
+	    
 		PurchaseLogic logic = new PurchaseLogic();
 		
 		try {
-			newPur.setPresentationId(Integer.parseInt(request.getParameter("presentationId")));
+			pr.setId(Integer.parseInt(request.getParameter("presentationId")));
+			newPur.setPresentation(pr);
+			
 			//quantity son las nuevas entradas que va a comprar
 			newPur.setQuantity(Integer.parseInt(request.getParameter("quantity")));
 			
-			
 			logic.addPurchase(newPur);
 			
-			 
 		} catch (Exception e) {
+			String msg;
+			
+			if (e instanceof NumberFormatException) {
+				msg = "El id de presentacion o la cantidad no son datos numericos validos.";
+			} else {
+				//mensaje desde donde se origino el error
+				msg = e.getMessage(); 
+			}
+			
 			//buscamos los datos necesarios para que details se vuelva a rellenar bien
 			PresentationLogic preLogic = new PresentationLogic();
-			Presentation pre = new Presentation();
-			pre.setId(newPur.getPresentationId());
-
-			try {
-				pre = preLogic.getPresentation(pre);
-			} catch (Exception e2) {}
-
 			
 			PurchaseDAO purDAO = new PurchaseDAO();
 			Purchase pur  = new Purchase();
 			
-			pur.setUserId(userDTO.getId());
-			pur.setPresentationId(pre.getId());
+			pur.setUser(u);
+			pur.setPresentation(pr);
 			
-			pur = purDAO.searchByUserAndPresentation(pur);
+			Presentation pre = new Presentation();
+			try {
+				pre = preLogic.getPresentation(pr);
+				pur = purDAO.searchByUserAndPresentation(pur);
+				
+			} catch (Exception e2) {
+				// si falla la recarga de datos, seguimos igual para mostrar el error original de la compra
+			}
+			
+			// si id de presentación es invalido o inexistente volvemos al listado con el error
+			if (pre == null || pre.getStatus() == null) {
+				//session para no volver a buscar todos los datos necesarios para mostar la userList
+				session.setAttribute("purchaseErrorMessage", msg);
+				response.sendRedirect("PresentationServlet?operation=userList");
+				return;
+			}
 			
 			request.setAttribute("onePresentation", pre);
 			request.setAttribute("onePurchase", pur);
-			request.setAttribute("purchaseErrorMessage", e.getMessage());
+			request.setAttribute("purchaseErrorMessage", msg);
+			request.setAttribute("from", request.getParameter("from"));
 
 			request.getRequestDispatcher("/WEB-INF/presentation/detail.jsp").forward(request,response);
 			return;

@@ -16,7 +16,7 @@ public class PurchaseDAO {
 
 	private DbConnection db = new DbConnection();
 	
-	public Purchase searchByUserAndPresentation(Purchase p){
+	public Purchase searchByUserAndPresentation(Purchase p) throws Exception{
 		
 		PreparedStatement stmt = null;
 		ResultSet rs = null;
@@ -27,15 +27,22 @@ public class PurchaseDAO {
 			Purchase pur = null;
 			stmt = conn.prepareStatement("select user_id, presentation_id, quantity, total_price from purchase where user_id = ? and presentation_id = ?");
 
-			stmt.setInt(1, p.getUserId());
-			stmt.setInt(2, p.getPresentationId());
+			stmt.setInt(1, p.getUser().getId());
+			stmt.setInt(2, p.getPresentation().getId());
 			
 			rs = stmt.executeQuery();
 			
 			if(rs!= null && rs.next()) {
 				pur = new Purchase();
-				pur.setUserId(rs.getInt("user_id"));
-				pur.setPresentationId(rs.getInt("presentation_id"));
+				
+				User u = new User();
+				u.setId(rs.getInt("user_id"));
+				pur.setUser(u);
+				
+				Presentation pre = new Presentation();
+				pre.setId(rs.getInt("presentation_id"));
+				pur.setPresentation(pre);
+				
 				pur.setQuantity(rs.getInt("quantity"));
 		        pur.setTotalPrice(rs.getBigDecimal("total_price"));
 			}
@@ -44,7 +51,7 @@ public class PurchaseDAO {
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
 		} finally {
 			try {
 				if(rs != null)rs.close();
@@ -56,7 +63,7 @@ public class PurchaseDAO {
 		}
 	}
 	
-	public LinkedList<Purchase> searchAllNotFinishedByUser(User u){
+	public LinkedList<Purchase> searchAllNotFinishedByUser(User u) throws Exception{
 		
 		LinkedList<Purchase> purchases = new LinkedList<>();
 		
@@ -81,8 +88,15 @@ public class PurchaseDAO {
 			
 			while(rs!= null && rs.next()) {
 				Purchase pur = new Purchase();
-				pur.setUserId(rs.getInt("user_id"));
-				pur.setPresentationId(rs.getInt("presentation_id"));
+				
+				User user = new User();
+				user.setId(rs.getInt("user_id"));
+				pur.setUser(user);
+				
+				Presentation pre = new Presentation();
+				pre.setId(rs.getInt("presentation_id"));
+				pur.setPresentation(pre);
+				
 				pur.setQuantity(rs.getInt("quantity"));
 		        pur.setTotalPrice(rs.getBigDecimal("total_price"));
 		        
@@ -93,7 +107,7 @@ public class PurchaseDAO {
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
 		} finally {
 			try {
 				if(rs != null)
@@ -124,8 +138,15 @@ public class PurchaseDAO {
 				
 				while(rs!= null && rs.next()) {
 					Purchase pur = new Purchase();
-					pur.setUserId(rs.getInt("user_id"));
-					pur.setPresentationId(rs.getInt("presentation_id"));
+					
+					User u = new User();
+					u.setId(rs.getInt("user_id"));
+					pur.setUser(u);
+					
+					Presentation p = new Presentation();
+					p.setId(rs.getInt("presentation_id"));
+					pur.setPresentation(p);
+					
 					pur.setQuantity(rs.getInt("quantity"));
 			        pur.setTotalPrice(rs.getBigDecimal("total_price"));
 			        
@@ -148,7 +169,7 @@ public class PurchaseDAO {
 			}
 		}
 	
-	public LinkedList<PurchasePresentationDTO> searchAllByUser(User user){
+	public LinkedList<PurchasePresentationDTO> searchAllByUser(User user) throws Exception{
 		
 		PreparedStatement stmt = null;
 		ResultSet rs = null;
@@ -179,12 +200,10 @@ public class PurchaseDAO {
 			rs = stmt.executeQuery();
 			
 			while(rs!= null && rs.next()) {
-				Purchase pur = new Purchase();
-				pur.setUserId(rs.getInt("user_id"));
-				pur.setPresentationId(rs.getInt("presentation_id"));
-				pur.setQuantity(rs.getInt("quantity"));
-		        pur.setTotalPrice(rs.getBigDecimal("total_price"));
-		        
+				
+				User u = new User();
+				u.setId(rs.getInt("user_id"));
+
 		        Presentation pre = new Presentation();
 	            pre.setId(rs.getInt("presentation_id"));
 	            pre.setTitle(rs.getString("title"));
@@ -195,6 +214,12 @@ public class PurchaseDAO {
 	            pre.setDay(rs.getDate("day").toLocalDate());
 	            pre.setCapacity(rs.getInt("capacity"));
 	            pre.setPrice(rs.getBigDecimal("price"));
+
+				Purchase pur = new Purchase();
+				pur.setUser(u);
+				pur.setPresentation(pre);
+				pur.setQuantity(rs.getInt("quantity"));
+		        pur.setTotalPrice(rs.getBigDecimal("total_price"));
 		        
 	            PurchasePresentationDTO purPreDTO = new PurchasePresentationDTO();
 	            purPreDTO.setPurchase(pur);
@@ -207,7 +232,7 @@ public class PurchaseDAO {
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
-			return null;
+			throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
 		} finally {
 			try {
 				if(rs != null)rs.close();
@@ -250,7 +275,7 @@ public class PurchaseDAO {
 		            "FROM presentation " +
 		            "WHERE event_id = ? FOR UPDATE");
 	        
-	        stmtSelectPresentations.setInt(1, newPur.getPresentationId());
+	        stmtSelectPresentations.setInt(1, newPur.getPresentation().getId());
 	        
 	        rsSelectPresentations = stmtSelectPresentations.executeQuery();
 	        
@@ -267,7 +292,7 @@ public class PurchaseDAO {
 	        stmtTicketsSold = conn.prepareStatement("SELECT COALESCE(SUM(quantity), 0) AS ticketsSold " +
 		            "FROM purchase WHERE presentation_id = ?");
 	        
-	        stmtTicketsSold.setInt(1, newPur.getPresentationId());
+	        stmtTicketsSold.setInt(1, newPur.getPresentation().getId());
 	        
 	        rsTicketsSold = stmtTicketsSold.executeQuery();
 	        
@@ -287,8 +312,8 @@ public class PurchaseDAO {
         	
 	        stmtCheckPreviousPurchase = conn.prepareStatement("SELECT quantity as oldTickets, total_price as oldTotalPrice " +
 	        		"FROM purchase where user_id = ? and presentation_id = ?");
-	        stmtCheckPreviousPurchase.setInt(1, newPur.getUserId());
-	        stmtCheckPreviousPurchase.setInt(2, newPur.getPresentationId());
+	        stmtCheckPreviousPurchase.setInt(1, newPur.getUser().getId());
+	        stmtCheckPreviousPurchase.setInt(2, newPur.getPresentation().getId());
 	        
 	        rsCheckPreviousPurchase = stmtCheckPreviousPurchase.executeQuery();
 	        
@@ -311,8 +336,8 @@ public class PurchaseDAO {
 		        stmtUpdatePurchase = conn.prepareStatement("update purchase set quantity = ?, total_price = ? where user_id = ? and presentation_id = ? ");
 		        stmtUpdatePurchase.setInt(1, newPur.getQuantity());
 		        stmtUpdatePurchase.setBigDecimal(2, newPur.getTotalPrice());
-		        stmtUpdatePurchase.setInt(3, newPur.getUserId());
-		        stmtUpdatePurchase.setInt(4, newPur.getPresentationId());
+		        stmtUpdatePurchase.setInt(3, newPur.getUser().getId());
+		        stmtUpdatePurchase.setInt(4, newPur.getPresentation().getId());
 
 		        stmtUpdatePurchase.executeUpdate();
 
@@ -327,8 +352,8 @@ public class PurchaseDAO {
 		            "(user_id, presentation_id, quantity, total_price) " +
 		            "VALUES (?, ?, ?, ?)");
 
-		        stmtSavePurchase.setInt(1, newPur.getUserId());
-		        stmtSavePurchase.setInt(2, newPur.getPresentationId());
+		        stmtSavePurchase.setInt(1, newPur.getUser().getId());
+		        stmtSavePurchase.setInt(2, newPur.getPresentation().getId());
 		        stmtSavePurchase.setInt(3, newPur.getQuantity());
 		        stmtSavePurchase.setBigDecimal(4, newPur.getTotalPrice());
 
@@ -350,42 +375,50 @@ public class PurchaseDAO {
 	                e.addSuppressed(rollbackError); //addSuppressed lo guarda como error secundario
 	            }
 	        }
-
+	        
+	        if (e instanceof SQLException) {
+	        	throw new Exception("La operación no pudo completarse debido a un error en la base de datos.");
+	        }
 	        throw e; //al mandarlo asi en vez de con e.printStackTrace() el error se propaga a las otras capas, por lo que puedo recuperarlo y mostrarlo.
 	    } finally {
 	    	try {
-	    		if(stmtSelectPresentations != null) {
-	    			stmtSelectPresentations.close();
-	    		}
+	    		
 	    		if (rsSelectPresentations != null) {
 	    			rsSelectPresentations.close();
 	    		}
 	    		
-	    		if(stmtTicketsSold != null) {
-	    			stmtTicketsSold.close();
+	    		if(stmtSelectPresentations != null) {
+	    			stmtSelectPresentations.close();
 	    		}
 	    		
 	    		if (rsTicketsSold != null) {
 	    			rsTicketsSold.close();
 	    		}
 	    		
+	    		if(stmtTicketsSold != null) {
+	    			stmtTicketsSold.close();
+	    		}
+
 	    		if(stmtSavePurchase != null) {
 	    			stmtSavePurchase.close();
 	    		}
 
-	    		if(stmtCheckPreviousPurchase != null) {
-	    			stmtCheckPreviousPurchase.close();
-	    		}
-	    		
 	    		if(rsCheckPreviousPurchase != null) {
 	    			rsCheckPreviousPurchase.close();
+	    		}
+	    		
+	    		
+	    		if(stmtCheckPreviousPurchase != null) {
+	    			stmtCheckPreviousPurchase.close();
 	    		}
 	    		
 	    		if(stmtUpdatePurchase != null) {
 	    			stmtUpdatePurchase.close();
 	    		}
 	    			    			
-	    		conn.setAutoCommit(true);
+	    		if (conn != null) {
+	    			conn.setAutoCommit(true);
+	    		}
 	    		db.releaseConnection();
 	    		
 	    	} catch (SQLException e) {

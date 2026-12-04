@@ -186,7 +186,7 @@
                 							<b>Precio: </b> $<%= pre.getPrice().intValue() %>
             							</div>
 
-            							<a href="PresentationServlet?operation=detail&id=<%= pre.getId() %>" class="btn btn-secondary w-100 text-white fw-semibold" style="background-color: #5c636a; border-color: #5c636a;">
+            							<a href="PresentationServlet?operation=detail&id=<%= pre.getId()%>&from=index" class="btn btn-secondary w-100 text-white fw-semibold" style="background-color: #5c636a; border-color: #5c636a;">
 	                						Ver más
     	        						</a>
 		
@@ -279,7 +279,7 @@
                                     		<b>Hasta:</b> <%= ex.getEndDay().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) %>
                                     	</div>
                                         
-                                        <a href="ExhibitionServlet?operation=detail&id=<%= ex.getId() %>"
+                                        <a href="ExhibitionServlet?operation=detail&id=<%= ex.getId()%>&from=index"
                                            class="btn btn-secondary w-100 text-white fw-semibold"
                                            style="background-color: #5c636a; border-color: #5c636a;">
                                             Ver más
