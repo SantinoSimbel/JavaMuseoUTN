@@ -89,7 +89,7 @@ public class ReviewServlet extends HttpServlet {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
 
 			Review newRev = new Review();
-			newRev.setPunctuation(Double.parseDouble(request.getParameter("punctuation")));
+			newRev.setScore(Double.parseDouble(request.getParameter("score")));
 			newRev.setContent(request.getParameter("content"));
 
 			ReviewLogic log = new ReviewLogic();
@@ -124,7 +124,7 @@ public class ReviewServlet extends HttpServlet {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
 
 			Review updRev = new Review();
-			updRev.setPunctuation(Double.parseDouble(request.getParameter("punctuation")));
+			updRev.setScore(Double.parseDouble(request.getParameter("score")));
 			updRev.setContent(request.getParameter("content"));
 
 			ReviewLogic log = new ReviewLogic();

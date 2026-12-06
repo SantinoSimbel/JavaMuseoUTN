@@ -164,7 +164,7 @@ public class PresentationServlet extends HttpServlet {
 				
 				ReviewDAO revDAO = new ReviewDAO();
 				rev = new Review();
-				rev = revDAO.search(pre.getId(), userDTO.getId());
+				rev = revDAO.search(pre, u);
 			}
 			
 		} catch (NumberFormatException e) {

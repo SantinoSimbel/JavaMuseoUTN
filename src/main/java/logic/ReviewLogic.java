@@ -27,7 +27,6 @@ public class ReviewLogic {
 		u.setId(idUser);
 		
 		Purchase pur = new Purchase();
-		
 		pur.setUser(u);
 		pur.setPresentation(pre);
 		
@@ -35,11 +34,12 @@ public class ReviewLogic {
     		throw new Exception("No es posible realizar reseñas si no ha participado de la presentación (realizando una compra).");
 		}
 		
-		if (!(rev.getPunctuation() >= 0 && rev.getPunctuation() <= 5)) { //utilizamos esta logica por si llega con valor NaN
+		if (!(rev.getScore() >= 0 && rev.getScore() <= 5)) { //utilizamos esta logica por si llega con valor NaN
     		throw new Exception("El puntaje no se encuentra en el rango valido");
 		}
 		
-		dao.add(rev, idPre, idUser);
+		rev.setUser(u);
+		dao.add(rev, pre);
 
 		
 	}
@@ -48,12 +48,19 @@ public class ReviewLogic {
 	
 	
 	public void updateReview(Review rev, int idPre, int idUser) throws Exception {
-
-		if (!(rev.getPunctuation() >= 0 && rev.getPunctuation() <= 5)) { //utilizamos esta logica por si llega con valor NaN
+		
+		if (!(rev.getScore() >= 0 && rev.getScore() <= 5)) { //utilizamos esta logica por si llega con valor NaN
 			throw new Exception("El puntaje no se encuentra en el rango valido");
 		}
+		
+		Presentation pre = new Presentation();
+		pre.setId(idPre);
+		
+		User u = new User();
+		u.setId(idUser);		
+		rev.setUser(u);
 
-		dao.update(rev, idPre, idUser);
+		dao.update(rev, pre);
 	}
 
 

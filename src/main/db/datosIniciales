@@ -130,7 +130,7 @@ CREATE TABLE `presentation` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `presentation` (`event_id`, `day`, `capacity`, `price`) VALUES
-(3,'2026-12-04', 60, 5000), (4, '2026-10-10', 80, 10000), (6, '2026-09-01', 30, 3000), (7, '2026-12-20', 80, 7000);
+(3,'2026-12-18', 60, 5000), (4, '2026-10-10', 80, 10000), (6, '2026-09-01', 30, 3000), (7, '2026-12-20', 80, 7000);
 
 
 
@@ -146,7 +146,7 @@ CREATE TABLE `exhibition` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `exhibition` (`event_id`, `startDay`, `endDay`) VALUES
-('1','2026-08-28','2026-10-04') ,('2','2026-12-05','2026-12-29'), (5, '2026-10-15', '2026-11-30');
+('1','2026-12-03','2027-01-04') ,('2','2027-01-05','2027-01-29'), (5, '2026-10-15', '2026-11-30');
 
 
 
@@ -174,13 +174,13 @@ CREATE TABLE `review` (
   `user_id` int unsigned NOT NULL,
   `presentation_id` int unsigned NOT NULL,
   `content` varchar(500) NULL,
-  `punctuation` decimal(2,1) NOT NULL,
+  `score` decimal(2,1) NOT NULL,
   PRIMARY KEY (`user_id`,`presentation_id`),
   CONSTRAINT `fk_review_presentation` FOREIGN KEY (`presentation_id`) REFERENCES `presentation` (`event_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_review_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `review` (`user_id`, `presentation_id`, `content`, `punctuation`) VALUES
+INSERT INTO `review` (`user_id`, `presentation_id`, `content`, `score`) VALUES
 ('2','6','¡Muy lindo todo!, super interctivo y se aprende demasiado.','4.5'),
 ('4','6','','3'),
 ('6','6','Super entretenido e interactivo, mi hija disfruto esta hermosa muestra.','5'),
