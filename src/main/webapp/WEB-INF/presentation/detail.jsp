@@ -206,7 +206,7 @@
 								<div class="mb-3">
 	    							<label class="form-label">Puntuación:</label>
 	    
-	    							<input type="hidden" name="punctuation" id="punctuationInput" value="<%= rev != null ? rev.getPunctuation() : "5.0" %>" required>
+	    							<input type="hidden" name="score" id="scoreInput" value="<%= rev != null ? rev.getScore() : "5.0" %>" required>
 	
 								    <div class="d-flex align-items-center gap-3 flex-wrap">
 	        							<!-- Estrellas visuales -->
@@ -222,7 +222,7 @@
 	        							<div class="btn-group" role="group">
 	            							<button type="button" class="btn btn-outline-secondary btn-sm" id="btnMinus"><i class="bi bi-dash"></i></button>
 	            								<span class="px-3 py-1 border bg-white d-flex align-items-center fw-bold" id="scoreText">
-	                								<%= rev != null ? rev.getPunctuation() : "5.0" %>★
+	                								<%= rev != null ? rev.getScore() : "5.0" %>★
 									            </span>
 	            							<button type="button" class="btn btn-outline-secondary btn-sm" id="btnPlus"><i class="bi bi-plus"></i></button>
 	        							</div>
@@ -295,7 +295,7 @@
 	
 										<!-- Renderizado Dinámico de Estrellas con decimales -->
 										<div class="mb-3 text-warning fs-5">
-											<% double punt = r.getPunctuation();
+											<% double punt = r.getScore();
 												for (int i = 1; i <= 5; i++) {
 													if (punt >= i) { %>
 														<i class="bi bi-star-fill"></i>

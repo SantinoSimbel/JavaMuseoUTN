@@ -3,19 +3,19 @@ document.addEventListener("DOMContentLoaded", function() {
     if (!starContainer) return;
 
     const stars = starContainer.querySelectorAll(".star");
-    const punctuationInput = document.getElementById("punctuationInput");
+    const scoreInput = document.getElementById("scoreInput");
     const scoreText = document.getElementById("scoreText");
     const btnPlus = document.getElementById("btnPlus");
     const btnMinus = document.getElementById("btnMinus");
     
     // Si el valor guardado es 0, parseFloat("0") da 0 (falsy), así que validamos contra NaN
-    let parsedVal = parseFloat(punctuationInput.value);
+    let parsedVal = parseFloat(scoreInput.value);
     let currentValue = isNaN(parsedVal) ? 5.0 : parsedVal;
 
     function updateDisplay(val) {
         // 1. Bajamos el límite mínimo de 1.0 a 0.0
         currentValue = Math.max(0.0, Math.min(5.0, val));
-        punctuationInput.value = currentValue;
+        scoreInput.value = currentValue;
         scoreText.textContent = currentValue.toFixed(1) + "★";
 
         stars.forEach((star, index) => {

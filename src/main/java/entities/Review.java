@@ -3,7 +3,7 @@ package entities;
 public class Review {
 	private User user;
 	private String content;
-	private double punctuation;
+	private double score;
 	
 	
 	
@@ -19,11 +19,11 @@ public class Review {
 	public void setContent(String content) {
 		this.content = content;
 	}
-	public double getPunctuation() {
-		return punctuation;
+	public double getScore() {
+		return score;
 	}
-	public void setPunctuation(double  punctuation) {
-		this.punctuation = punctuation;
+	public void setScore(double  score) {
+		this.score = score;
 	}
 
 	

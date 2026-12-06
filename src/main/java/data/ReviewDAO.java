@@ -28,7 +28,7 @@ public class ReviewDAO {
 			try {
 				conn= db.getConnection();
 				LinkedList<Review> reviews = new LinkedList<>();
-				stmt = conn.prepareStatement("select r.user_id, r.content, r.punctuation, u.name, u.surname "
+				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, u.name, u.surname "
 												+ "from review r "
 												+ "inner join user u on u.id = r.user_id "
 												+ "where presentation_id = ?");
@@ -46,7 +46,7 @@ public class ReviewDAO {
 					Review rev = new Review();
 					rev.setUser(usr);
 					rev.setContent(rs.getString("content"));
-					rev.setPunctuation(rs.getDouble("punctuation"));
+					rev.setScore(rs.getDouble("score"));
 			        
 					reviews.add(rev);
 				}
@@ -70,8 +70,8 @@ public class ReviewDAO {
 	
 	
 
-	//search(int idPre, int idUsr) -----------------------------------------------------------------------------------------------------
-	public Review search(int idPre, int idUsr) throws Exception {
+	//search(Presentation pre, User usr) -----------------------------------------------------------------------------------------------------
+	public Review search(Presentation pre, User usr) throws Exception {
 			
 			PreparedStatement stmt = null;
 			ResultSet rs = null;
@@ -80,26 +80,24 @@ public class ReviewDAO {
 			try {
 				conn= db.getConnection();
 				Review rev = null;
-				stmt = conn.prepareStatement("select r.user_id, r.content, r.punctuation, u.name, u.surname "
+				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, u.name, u.surname "
 												+ "from review r "
 												+ "inner join user u on u.id = r.user_id "
 												+ "where presentation_id = ? and user_id = ?");
 	
-				stmt.setInt(1, idPre);
-				stmt.setInt(2, idUsr);
+				stmt.setInt(1, pre.getId());
+				stmt.setInt(2, usr.getId());
 				
 				rs = stmt.executeQuery();
 				
 				if(rs!= null && rs.next()) {
-					User usr = new User();
-					usr.setId(rs.getInt("user_id"));
 					usr.setName(rs.getString("name"));
 					usr.setSurname(rs.getString("surname"));
 					
 					rev = new Review();
 					rev.setUser(usr);
 					rev.setContent(rs.getString("content"));
-					rev.setPunctuation(rs.getDouble("punctuation"));
+					rev.setScore(rs.getDouble("score"));
 			        
 				}
 				
@@ -124,8 +122,8 @@ public class ReviewDAO {
 
 
 	
-	//add(Review newRev, int preId) --------------------------------------------------------------------------------------------------------------------
-	public void add(Review newRev, int PreId, int usrId) throws Exception {
+	//add(Review newRev, Presentation pre) --------------------------------------------------------------------------------------------------------------------
+	public void add(Review newRev, Presentation pre) throws Exception {
 		PreparedStatement stmt = null;
 		ResultSet keyRs = null;
 		Connection conn = null;
@@ -134,11 +132,11 @@ public class ReviewDAO {
 		try {
 			conn= db.getConnection();
 			
-			stmt = conn.prepareStatement("insert into review(user_id, presentation_id, content, punctuation ) values(?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS); 
-			stmt.setInt(1, usrId);
-			stmt.setInt(2, PreId);
+			stmt = conn.prepareStatement("insert into review(user_id, presentation_id, content, score ) values(?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS); 
+			stmt.setInt(1, newRev.getUser().getId());
+			stmt.setInt(2, pre.getId());
 			stmt.setString(3, newRev.getContent());
-			stmt.setDouble(4, newRev.getPunctuation());
+			stmt.setDouble(4, newRev.getScore());
 
 			
 			stmt.executeUpdate();
@@ -165,19 +163,19 @@ public class ReviewDAO {
 	
 	
 	
-	//update(Review updRev, int preId) -----------------------------------------------------------------------------------------
-	public void update(Review updRev, int preId, int usrId) throws Exception {
+	//update(Review updRev, Presentation pre -----------------------------------------------------------------------------------------
+	public void update(Review updRev, Presentation pre) throws Exception {
 		PreparedStatement stmt = null;
 		Connection conn = null;	
 		
 
 		try {
 			conn= db.getConnection();
-			stmt = conn.prepareStatement("update review set content = ?, punctuation = ? where user_id = ? and presentation_id = ?");
+			stmt = conn.prepareStatement("update review set content = ?, score = ? where user_id = ? and presentation_id = ?");
 			stmt.setString(1, updRev.getContent());
-			stmt.setDouble(2, updRev.getPunctuation());
-			stmt.setInt(3, usrId);
-			stmt.setInt(4, preId);
+			stmt.setDouble(2, updRev.getScore());
+			stmt.setInt(3, updRev.getUser().getId());
+			stmt.setInt(4, pre.getId());
 			
 
 			stmt.executeUpdate();
