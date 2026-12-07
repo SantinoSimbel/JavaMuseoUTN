@@ -126,7 +126,7 @@ public class PurchaseServlet extends HttpServlet {
 			return;
 		}
 	
-		response.sendRedirect("PresentationServlet?operation=userList");
+		response.sendRedirect("UserServlet?operation=edit&tab=purchases");
 
 	}
 	
