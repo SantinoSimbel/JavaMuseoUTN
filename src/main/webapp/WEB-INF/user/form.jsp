@@ -1,4 +1,3 @@
-<%@page import="entities.PurchasePresentationDTO"%>
 <%@page import="entities.Purchase"%>
 <%@page import="java.util.LinkedList"%>
 <%@page import="entities.User"%>
@@ -12,8 +11,8 @@
 	<%
 		User user = (User) request.getAttribute("oneUser");
 		boolean editing = (boolean) request.getAttribute("editing");
-		LinkedList<PurchasePresentationDTO> purchasesWithPre =
-				(LinkedList<PurchasePresentationDTO>) request.getAttribute("allPurchasesWithPre");
+		LinkedList<Purchase> purchases =
+				(LinkedList<Purchase>) request.getAttribute("allPurchasesUser");
 		
 		String dni = user.getDni() == null ? "" : user.getDni();
 		String name = user.getName() == null ? "" : user.getName();
@@ -141,7 +140,7 @@
 	            	<p class="text-muted mb-2">
 	                    Seleccione una compra para ir a su presentacion:
 	                </p>
-	            	<% if(purchasesWithPre == null || purchasesWithPre.isEmpty()){ %>
+	            	<% if(purchases == null || purchases.isEmpty()){ %>
 	            		<div class="alert alert-warning" role="alert">
 	                		El usuario todavia no ha hecho ninguna compra.
 	            		</div>
@@ -149,21 +148,21 @@
 	
 			        <!-- Contenedor Grid (Fila) -->
 			        <div class="row g-4 mb-3">
-			            <% for (PurchasePresentationDTO purPreDTO : purchasesWithPre) { %>
+			            <% for (Purchase pur : purchases) { %>
 			                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 			                    <div class="card w-100 shadow-sm">
 			                        <!-- Contenido de la tarjeta -->
 			                        <div class="card-body d-flex flex-column">
-				                        <a href="PresentationServlet?operation=detail&id=<%=purPreDTO.getPresentation().getId()%>&from=purchases"
+				                        <a href="PresentationServlet?operation=detail&id=<%=pur.getPresentation().getId()%>&from=purchases"
 				                        	class="text-decoration-none text-reset d-flex flex-column flex-grow-1">
 				                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
 				                                <h5 class="card-title mb-0">
-				                                    <%= purPreDTO.getPresentation().getTitle() %>
+				                                    <%= pur.getPresentation().getTitle() %>
 				                                </h5>
 				                                <!-- Estado -->
-				                                <% if (purPreDTO.getPresentation().getStatus().equals("Creado")) { %>
+				                                <% if (pur.getPresentation().getStatus().equals("Creado")) { %>
 				                                    <span class="badge text-bg-success text-nowrap"> No empezada </span>
-				                                <% } else if (purPreDTO.getPresentation().getStatus().equals("Empezado")) { %>
+				                                <% } else if (pur.getPresentation().getStatus().equals("Empezado")) { %>
 				                                    <span class="badge text-bg-warning text-nowrap"> Empezada </span>
 				                                <% } else { %>
 				                                	<span class="badge text-bg-secondary"> Terminada </span>
@@ -172,18 +171,18 @@
 				
 				                            <!-- Distribución interna vertical para diseño cuadrado -->
 				                            <div class="mb-3">
-				                                <%= purPreDTO.getPresentation().getDescription() %><br><br>
+				                                <%= pur.getPresentation().getDescription() %><br><br>
 				                                <div class="">
 				                                    <i class="bi bi-calendar-event"></i> 
-				                            		<b>El día </b><%= purPreDTO.getPresentation().getDay().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) %> <br>
+				                            		<b>El día </b><%= pur.getPresentation().getDay().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) %> <br>
 				                                </div>
 				                                <div class="mt-1">
 				                                    <i class="bi bi-clock"></i> 
-				                                    <b>Horario:</b> <%= purPreDTO.getPresentation().getStartTime() %> a <%= purPreDTO.getPresentation().getEndTime() %> hs
+				                                    <b>Horario:</b> <%= pur.getPresentation().getStartTime() %> a <%= pur.getPresentation().getEndTime() %> hs
 				                                </div>
 					                            <div class="mt-1">
 				                                    <i class="bi bi-cash-stack"></i> 
-				                                    <b>Precio unitario actual: </b> $<%= purPreDTO.getPresentation().getPrice().intValue() %>
+				                                    <b>Precio unitario actual: </b> $<%= pur.getPresentation().getPrice().intValue() %>
 				                                </div>
 				                            </div>
 				                                
@@ -193,11 +192,11 @@
 												<div class="mt-auto pt-3 border-top fs-5">
 													<div class="mt-1">
 												    	<i class="bi bi-ticket-perforated"></i>
-												        <b>Cantidad de entradas:</b> <%= purPreDTO.getPurchase().getQuantity() %>
+												        <b>Cantidad de entradas:</b> <%= pur.getQuantity() %>
 												    </div>	  
 												    <div class="mt-1">
 													    <i class="bi bi-receipt"></i>
-													    <b>Total a pagar:</b> $<%= purPreDTO.getPurchase().getTotalPrice().intValue() %>
+													    <b>Total a pagar:</b> $<%= pur.getTotalPrice().intValue() %>
 												    </div>
 												</div>
 											</a>

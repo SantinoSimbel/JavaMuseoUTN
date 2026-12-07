@@ -9,7 +9,6 @@ import java.util.LinkedList;
 
 import entities.Presentation;
 import entities.Purchase;
-import entities.PurchasePresentationDTO;
 import entities.User;
 
 public class PurchaseDAO {
@@ -169,7 +168,7 @@ public class PurchaseDAO {
 			}
 		}
 	
-	public LinkedList<PurchasePresentationDTO> searchAllByUser(User user) throws Exception{
+	public LinkedList<Purchase> searchAllByUser(User user) throws Exception{
 		
 		PreparedStatement stmt = null;
 		ResultSet rs = null;
@@ -177,7 +176,7 @@ public class PurchaseDAO {
 		
 		try {
 			conn= db.getConnection();
-			LinkedList<PurchasePresentationDTO> purchasesWithPre = new LinkedList<>();
+			LinkedList<Purchase> purchases = new LinkedList<>();
 			stmt = conn.prepareStatement("SELECT pu.user_id, pu.presentation_id, pu.quantity, pu.total_price, "
 			        + "e.title, e.description, e.startTime, e.endTime, e.status, "
 			        + "pr.day, pr.capacity, pr.price "
@@ -220,15 +219,11 @@ public class PurchaseDAO {
 				pur.setPresentation(pre);
 				pur.setQuantity(rs.getInt("quantity"));
 		        pur.setTotalPrice(rs.getBigDecimal("total_price"));
-		        
-	            PurchasePresentationDTO purPreDTO = new PurchasePresentationDTO();
-	            purPreDTO.setPurchase(pur);
-	            purPreDTO.setPresentation(pre);
 	            
-		        purchasesWithPre.add(purPreDTO);
+		        purchases.add(pur);
 			}
 			
-			return purchasesWithPre;
+			return purchases;
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
