@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import data.PurchaseDAO;
 import data.UserDAO;
-import entities.PurchasePresentationDTO;
+import entities.Purchase;
 import entities.User;
 import entities.UserSessionDTO;
 import logic.UserLogic;
@@ -106,7 +106,7 @@ public class UserServlet extends HttpServlet {
 		} else {
 			editing = true;
 			
-			LinkedList<PurchasePresentationDTO> purchasesWithPre = new LinkedList<>();
+			LinkedList<Purchase> purchases = new LinkedList<>();
 			
 			try {
 				//En vez de sacar el id del link lo saco de la session
@@ -124,13 +124,13 @@ public class UserServlet extends HttpServlet {
 				}
 				
 				PurchaseDAO purDao = new PurchaseDAO();
-				purchasesWithPre  = purDao.searchAllByUser(user);
+				purchases  = purDao.searchAllByUser(user);
 				
 			} catch (Exception e) {
 				request.setAttribute("errorMessage", e.getMessage());
 			}
 			
-			request.setAttribute("allPurchasesWithPre", purchasesWithPre);
+			request.setAttribute("allPurchasesUser", purchases);
 		}
 		
 		request.setAttribute("oneUser", user);
@@ -204,16 +204,16 @@ public class UserServlet extends HttpServlet {
 			request.setAttribute("oneUser", newUser); 
 			request.setAttribute("editing", true);
 			
-			LinkedList<PurchasePresentationDTO> purchasesWithPre = new LinkedList<>();
+			LinkedList<Purchase> purchases = new LinkedList<>();
 			try {
 				PurchaseDAO purDao = new PurchaseDAO();
-				purchasesWithPre = purDao.searchAllByUser(newUser);
+				purchases = purDao.searchAllByUser(newUser);
 				
 			} catch (Exception e2) {
 				//Se envia purchasesWithPre vacia
 			}
 			
-			request.setAttribute("allPurchasesWithPre", purchasesWithPre);
+			request.setAttribute("allPurchasesUser", purchases);
 			
 			request.getRequestDispatcher("/WEB-INF/user/form.jsp").forward(request,response);
 			return;
@@ -241,7 +241,7 @@ public class UserServlet extends HttpServlet {
 			
 			request.setAttribute("errorMessage", e.getMessage());
 			
-			LinkedList<PurchasePresentationDTO> purchasesWithPre = new LinkedList<>();
+			LinkedList<Purchase> purchases = new LinkedList<>();
 			try {
 				//mando el user con sus datos actuales para que el usuario no escriba todo de nuevo
 				UserDAO userDAO = new UserDAO();
@@ -253,13 +253,13 @@ public class UserServlet extends HttpServlet {
 					
 				
 				PurchaseDAO purDao = new PurchaseDAO();
-				purchasesWithPre = purDao.searchAllByUser(delUser);
+				purchases = purDao.searchAllByUser(delUser);
 			} catch (Exception e2) {
 				// Se envia delUser y purchasesWithPre vacios
 			}
 			request.setAttribute("oneUser", delUser);
 			request.setAttribute("editing", true);
-			request.setAttribute("allPurchasesWithPre", purchasesWithPre);
+			request.setAttribute("allPurchasesUser", purchases);
 			
 			request.getRequestDispatcher("/WEB-INF/user/form.jsp").forward(request,response);
 			return;
