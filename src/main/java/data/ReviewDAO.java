@@ -6,6 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.LinkedList;
+import java.time.LocalDateTime;
+
 
 
 import entities.Presentation;
@@ -28,7 +30,7 @@ public class ReviewDAO {
 			try {
 				conn= db.getConnection();
 				LinkedList<Review> reviews = new LinkedList<>();
-				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, u.name, u.surname "
+				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, r.date_time, u.name, u.surname "
 												+ "from review r "
 												+ "inner join user u on u.id = r.user_id "
 												+ "where presentation_id = ?");
@@ -47,6 +49,7 @@ public class ReviewDAO {
 					rev.setUser(usr);
 					rev.setContent(rs.getString("content"));
 					rev.setScore(rs.getDouble("score"));
+					rev.setDateTime(rs.getObject("date_time", LocalDateTime.class));
 			        
 					reviews.add(rev);
 				}
@@ -80,7 +83,7 @@ public class ReviewDAO {
 			try {
 				conn= db.getConnection();
 				Review rev = null;
-				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, u.name, u.surname "
+				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, r.date_time, u.name, u.surname "
 												+ "from review r "
 												+ "inner join user u on u.id = r.user_id "
 												+ "where presentation_id = ? and user_id = ?");
@@ -98,6 +101,7 @@ public class ReviewDAO {
 					rev.setUser(usr);
 					rev.setContent(rs.getString("content"));
 					rev.setScore(rs.getDouble("score"));
+					rev.setDateTime(rs.getObject("date_time", LocalDateTime.class));
 			        
 				}
 				
@@ -131,11 +135,12 @@ public class ReviewDAO {
 		try {
 			conn= db.getConnection();
 			
-			stmt = conn.prepareStatement("insert into review(user_id, presentation_id, content, score ) values(?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS); 
+			stmt = conn.prepareStatement("insert into review(user_id, presentation_id, content, score, date_time ) values(?, ?, ?, ?, ?)"); 
 			stmt.setInt(1, newRev.getUser().getId());
 			stmt.setInt(2, pre.getId());
 			stmt.setString(3, newRev.getContent());
 			stmt.setDouble(4, newRev.getScore());
+			stmt.setObject(5, newRev.getDateTime());
 
 			
 			stmt.executeUpdate();
@@ -168,11 +173,12 @@ public class ReviewDAO {
 
 		try {
 			conn= db.getConnection();
-			stmt = conn.prepareStatement("update review set content = ?, score = ? where user_id = ? and presentation_id = ?");
+			stmt = conn.prepareStatement("update review set content = ?, score = ?, date_time = ? where user_id = ? and presentation_id = ?");
 			stmt.setString(1, updRev.getContent());
 			stmt.setDouble(2, updRev.getScore());
-			stmt.setInt(3, updRev.getUser().getId());
-			stmt.setInt(4, pre.getId());
+			stmt.setObject(3, updRev.getDateTime());
+			stmt.setInt(4, updRev.getUser().getId());
+			stmt.setInt(5, pre.getId());
 			
 
 			stmt.executeUpdate();

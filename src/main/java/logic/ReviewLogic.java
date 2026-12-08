@@ -1,5 +1,8 @@
 package logic;
 
+import java.time.*;
+import java.util.LinkedList;
+import java.util.Comparator;
 import entities.Review;
 import entities.User;
 import entities.Presentation;
@@ -9,15 +12,26 @@ import data.ReviewDAO;
 
 public class ReviewLogic {
 	
-	private PresentationLogic logPRe = new PresentationLogic();
+	private PresentationLogic logPre = new PresentationLogic();
 	private PurchaseDAO purDao = new PurchaseDAO();
 	private ReviewDAO dao = new ReviewDAO();
+	
+	
+	public LinkedList<Review> searchReviews(Presentation pre) throws Exception{
+		LinkedList<Review> reviews = new LinkedList<Review>();
+		
+		reviews = dao.searchByPresentation(pre);
+		
+		reviews.sort(Comparator.comparing(Review::getDateTime).reversed());
+		return reviews;
+	}
+	
 	
 	public void addReview(Review rev, int idPre, int idUser) throws Exception{
 		
 		Presentation pre = new Presentation();
 		pre.setId(idPre);
-		pre = logPRe.getPresentation(pre);
+		pre = logPre.getPresentation(pre);
 		
 		if (!"Terminado".equals(pre.getStatus())) {
     		throw new Exception("No es posible realizar reseñas a presentaciones no terminadas.");
@@ -38,6 +52,7 @@ public class ReviewLogic {
     		throw new Exception("El puntaje no se encuentra en el rango valido");
 		}
 		
+		rev.setDateTime(LocalDateTime.now());
 		rev.setUser(u);
 		dao.add(rev, pre);
 
@@ -59,6 +74,7 @@ public class ReviewLogic {
 		User u = new User();
 		u.setId(idUser);		
 		rev.setUser(u);
+		rev.setDateTime(LocalDateTime.now());
 
 		dao.update(rev, pre);
 	}

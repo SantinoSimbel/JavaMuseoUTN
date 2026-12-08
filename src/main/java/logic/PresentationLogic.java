@@ -2,7 +2,6 @@ package logic;
 
 import data.PresentationDAO;
 import data.PurchaseDAO;
-import data.ReviewDAO;
 import entities.Presentation;
 import java.time.*;
 import java.util.Comparator;
@@ -13,7 +12,6 @@ public class PresentationLogic extends EventLogic {
 	
 	private PresentationDAO dao = new PresentationDAO();
 	private PurchaseDAO purDao = new PurchaseDAO();
-	private ReviewDAO revDao = new ReviewDAO();
 	
 	
 	//get presentations
@@ -58,8 +56,9 @@ public class PresentationLogic extends EventLogic {
 
 	   	found.updateStatus();
 	   	
+		ReviewLogic revLogic = new ReviewLogic();
 	   	if(found.getStatus().equals("Terminado")) {
-	   		found.setReviews(revDao.searchByPresentation(pre));
+	   		found.setReviews(revLogic.searchReviews(pre));
 		}
 		
 		return found;
