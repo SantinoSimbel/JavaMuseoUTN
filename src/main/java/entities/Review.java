@@ -4,11 +4,18 @@ import java.time.*;
 
 public class Review {
 	private User user;
+	private Presentation presentation;
 	private String content;
 	private double score;
 	private LocalDateTime dateTime;
 	
 	
+	public Presentation getPresentation() {
+		return presentation;
+	}
+	public void setPresentation(Presentation presentation) {
+		this.presentation = presentation;
+	}
 	public User getUser() {
 		return user;
 	}
