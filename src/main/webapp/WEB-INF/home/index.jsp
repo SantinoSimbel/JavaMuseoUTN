@@ -273,7 +273,7 @@
 							        </div>
 
                                     <div class="card-footer bg-white border-top-0 p-3 pt-0 mt-auto">
-                                        <div class="card-body small text-muted">
+                                        <div class="small text-muted mb-3">
                                         	<i class="bi bi-calendar-event"></i>
                                         	<b>Desde:</b> <%= ex.getStartDay().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) %><br>
                                     		<i class="bi bi-calendar-event"></i>
