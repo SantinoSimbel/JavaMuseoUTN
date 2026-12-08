@@ -1,10 +1,12 @@
 package entities;
 
+import java.time.*;
+
 public class Review {
 	private User user;
 	private String content;
 	private double score;
-	
+	private LocalDateTime dateTime;
 	
 	
 	public User getUser() {
@@ -24,6 +26,12 @@ public class Review {
 	}
 	public void setScore(double  score) {
 		this.score = score;
+	}
+	public LocalDateTime getDateTime() {
+		return dateTime;
+	}
+	public void setDateTime(LocalDateTime dateTime) {
+		this.dateTime = dateTime;
 	}
 
 	

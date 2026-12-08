@@ -3,6 +3,7 @@
 <%@page import="entities.Presentation"%>
 <%@page import="entities.Item"%>
 <%@page import="java.util.LinkedList"%>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
@@ -291,6 +292,9 @@
 											<span class="fw-bold text-secondary">
 												<i class="bi bi-person-circle"></i> <%= r.getUser().getFullName() %>
 											</span>
+											<div class="small text-muted">
+												    <%= r.getDateTime() != null ? r.getDateTime().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : " " %>
+											</div>
 										</div>
 	
 										<!-- Renderizado Dinámico de Estrellas con decimales -->
@@ -371,14 +375,7 @@
 				                	<%= pur == null ? 
 				                	"Cantidad de entradas a comprar:" : "Cantidad de nuevas entradas a comprar:" %>
 				                </label>
-				                <input type="number"
-				                	   id="quantity" 
-				                       name="quantity" 
-				                       class="form-control" 
-				                       value="1" 
-				                       min="1" 
-				                       max="<%= pre.getCapacity() %>" 
-				                       required>
+				                <input type="number" id="quantity" name="quantity" class="form-control" value="1" min="1"  max="<%= pre.getCapacity() %>"  required>
 				                       
 				                <p class="mt-3">
 				                	<%if (pur != null){ %>
