@@ -46,6 +46,7 @@ public class ReviewDAO {
 					usr.setSurname(rs.getString("surname"));
 					
 					Review rev = new Review();
+					rev.setPresentation(pre);
 					rev.setUser(usr);
 					rev.setContent(rs.getString("content"));
 					rev.setScore(rs.getDouble("score"));
@@ -73,8 +74,8 @@ public class ReviewDAO {
 	
 	
 
-	//search(Presentation pre, User usr) -----------------------------------------------------------------------------------------------------
-	public Review search(Presentation pre, User usr) throws Exception {
+	//search(Review r) -----------------------------------------------------------------------------------------------------
+	public Review search(Review r) throws Exception {
 			
 			PreparedStatement stmt = null;
 			ResultSet rs = null;
@@ -83,21 +84,27 @@ public class ReviewDAO {
 			try {
 				conn= db.getConnection();
 				Review rev = null;
-				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, r.date_time, u.name, u.surname "
+				stmt = conn.prepareStatement("select r.user_id, r.content, r.score, r.date_time, r.presentation_id, r.user_id, u.name, u.surname "
 												+ "from review r "
 												+ "inner join user u on u.id = r.user_id "
 												+ "where presentation_id = ? and user_id = ?");
 	
-				stmt.setInt(1, pre.getId());
-				stmt.setInt(2, usr.getId());
+				stmt.setInt(1, r.getPresentation().getId());
+				stmt.setInt(2, r.getUser().getId());
 				
 				rs = stmt.executeQuery();
 				
 				if(rs!= null && rs.next()) {
+					Presentation pre = new Presentation();
+					pre.setId(rs.getInt("presentation_id"));
+					
+					User usr = new User();
+					usr.setId(rs.getInt("user_id"));
 					usr.setName(rs.getString("name"));
 					usr.setSurname(rs.getString("surname"));
 					
 					rev = new Review();
+					rev.setPresentation(pre);
 					rev.setUser(usr);
 					rev.setContent(rs.getString("content"));
 					rev.setScore(rs.getDouble("score"));
@@ -126,8 +133,8 @@ public class ReviewDAO {
 
 
 	
-	//add(Review newRev, Presentation pre) --------------------------------------------------------------------------------------------------------------------
-	public void add(Review newRev, Presentation pre) throws Exception {
+	//add(Review newRev) --------------------------------------------------------------------------------------------------------------------
+	public void add(Review newRev) throws Exception {
 		PreparedStatement stmt = null;
 		Connection conn = null;
 		
@@ -137,7 +144,7 @@ public class ReviewDAO {
 			
 			stmt = conn.prepareStatement("insert into review(user_id, presentation_id, content, score, date_time ) values(?, ?, ?, ?, ?)"); 
 			stmt.setInt(1, newRev.getUser().getId());
-			stmt.setInt(2, pre.getId());
+			stmt.setInt(2, newRev.getPresentation().getId());
 			stmt.setString(3, newRev.getContent());
 			stmt.setDouble(4, newRev.getScore());
 			stmt.setObject(5, newRev.getDateTime());
@@ -165,8 +172,8 @@ public class ReviewDAO {
 	
 	
 	
-	//update(Review updRev, Presentation pre -----------------------------------------------------------------------------------------
-	public void update(Review updRev, Presentation pre) throws Exception {
+	//update(Review updRev) -----------------------------------------------------------------------------------------
+	public void update(Review updRev) throws Exception {
 		PreparedStatement stmt = null;
 		Connection conn = null;	
 		
@@ -178,7 +185,7 @@ public class ReviewDAO {
 			stmt.setDouble(2, updRev.getScore());
 			stmt.setObject(3, updRev.getDateTime());
 			stmt.setInt(4, updRev.getUser().getId());
-			stmt.setInt(5, pre.getId());
+			stmt.setInt(5, updRev.getPresentation().getId());
 			
 
 			stmt.executeUpdate();
@@ -203,8 +210,8 @@ public class ReviewDAO {
 	
 	
 	
-	//delete(Review updRev, Presentation pre) -----------------------------------------------------------------------------------------
-		public void delete(Review updRev, Presentation pre) throws Exception {
+	//delete(Review delRev) -----------------------------------------------------------------------------------------
+		public void delete(Review delRev) throws Exception {
 			PreparedStatement stmt = null;
 			Connection conn = null;
 			
@@ -212,8 +219,8 @@ public class ReviewDAO {
 				conn= db.getConnection();
 				stmt = conn.prepareStatement("delete from review where user_id = ? and presentation_id = ?");
 
-				stmt.setInt(1, updRev.getUser().getId());
-				stmt.setInt(2, pre.getId());
+				stmt.setInt(1, delRev.getUser().getId());
+				stmt.setInt(2, delRev.getPresentation().getId());
 
 				stmt.executeUpdate();
 
