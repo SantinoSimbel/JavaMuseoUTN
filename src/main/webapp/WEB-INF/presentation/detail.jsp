@@ -18,6 +18,7 @@
     	Presentation pre = (Presentation) request.getAttribute("onePresentation"); 
     	Purchase pur = (Purchase) request.getAttribute("onePurchase");
     	Review rev = (Review) request.getAttribute("oneReview");
+    	LinkedList<Review> revs = (LinkedList<Review>) request.getAttribute("allReviews");
     	
     	String errorMessage = (String) request.getAttribute("errorMessage");
     	String purchaseErrorMessage = (String) request.getAttribute("purchaseErrorMessage");
@@ -269,7 +270,7 @@
 				<% } %>
 	
 				<!-- Mensaje si no hay reseñas -->
-				<% if (pre.getReviews() == null || pre.getReviews().isEmpty()){ %>
+				<% if (revs == null || revs.isEmpty()){ %>
 					<% if (pur == null){ %>
 						<div class="text-center text-muted mb-4">
 							<p>Todavía no hay reseñas disponibles</p>
@@ -282,7 +283,7 @@
 				<% } else { %>
 					<!-- Listado de Reseñas en Tarjetas (Estilo Grid similar a userList) -->
 					<div class="row g-4">
-						<% for (Review r : pre.getReviews()) { %>
+						<% for (Review r : revs) { %>
 							<div class="col-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 								<div class="card w-100 shadow-sm d-flex flex-column justify-content-between">
 									<div class="card-body">

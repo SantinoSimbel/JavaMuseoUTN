@@ -55,12 +55,6 @@ public class PresentationLogic extends EventLogic {
     	}
 
 	   	found.updateStatus();
-	   	
-		ReviewLogic revLogic = new ReviewLogic();
-	   	if(found.getStatus().equals("Terminado")) {
-	   		found.setReviews(revLogic.searchReviews(pre));
-		}
-		
 		return found;
 	} 
 	

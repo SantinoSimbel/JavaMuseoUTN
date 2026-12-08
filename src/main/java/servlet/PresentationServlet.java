@@ -23,6 +23,7 @@ import entities.Review;
 import entities.User;
 import entities.UserSessionDTO;
 import logic.PresentationLogic;
+import logic.ReviewLogic;
 
 
 
@@ -132,10 +133,12 @@ public class PresentationServlet extends HttpServlet {
 		String from =request.getParameter("from");
 		
 		PresentationLogic preLog = new PresentationLogic();
+		ReviewLogic revLog = new ReviewLogic(); 
 		Presentation pre = new Presentation();
+		LinkedList<Review> revs = null;
 		Purchase pur = null;
 		Review rev = null;
-				
+		
 
 		try {
 			pre.setId(Integer.parseInt(request.getParameter("id")));
@@ -145,10 +148,11 @@ public class PresentationServlet extends HttpServlet {
 			HttpSession session = request.getSession(false);
 			UserSessionDTO userDTO = null;
 			
+			revs = revLog.searchReviews(pre);
+			
 			if (session != null) {
 			    userDTO = (UserSessionDTO) session.getAttribute("user");
 			}
-			
 			
 			if (userDTO != null) {
 				
@@ -164,7 +168,9 @@ public class PresentationServlet extends HttpServlet {
 				
 				ReviewDAO revDAO = new ReviewDAO();
 				rev = new Review();
-				rev = revDAO.search(pre, u);
+				rev.setPresentation(pre);
+				rev.setUser(u);
+				rev = revDAO.search(rev);
 			}
 			
 		} catch (NumberFormatException e) {
@@ -181,6 +187,7 @@ public class PresentationServlet extends HttpServlet {
 		request.setAttribute("onePresentation", pre);
 		request.setAttribute("onePurchase", pur);
 		request.setAttribute("oneReview", rev);
+		request.setAttribute("allReviews", revs);
 		request.setAttribute("from", from);
 		request.getRequestDispatcher("/WEB-INF/presentation/detail.jsp").forward(request,response);
 
