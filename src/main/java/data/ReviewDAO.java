@@ -125,7 +125,6 @@ public class ReviewDAO {
 	//add(Review newRev, Presentation pre) --------------------------------------------------------------------------------------------------------------------
 	public void add(Review newRev, Presentation pre) throws Exception {
 		PreparedStatement stmt = null;
-		ResultSet keyRs = null;
 		Connection conn = null;
 		
 		
@@ -141,7 +140,6 @@ public class ReviewDAO {
 			
 			stmt.executeUpdate();
 			
-			keyRs = stmt.getGeneratedKeys();
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -149,7 +147,6 @@ public class ReviewDAO {
 		} finally {
 			//cerrar las conexiones para que no consuman recursos
 			try {
-				if(keyRs != null)keyRs.close();
 				if(stmt != null)stmt.close();
 				db.releaseConnection();
 			} catch (SQLException e) {
@@ -200,8 +197,8 @@ public class ReviewDAO {
 	
 	
 	
-	//delete(int userId, int preId) -----------------------------------------------------------------------------------------
-		public void delete(int userId, int preId) throws Exception {
+	//delete(Review updRev, Presentation pre) -----------------------------------------------------------------------------------------
+		public void delete(Review updRev, Presentation pre) throws Exception {
 			PreparedStatement stmt = null;
 			Connection conn = null;
 			
@@ -209,8 +206,8 @@ public class ReviewDAO {
 				conn= db.getConnection();
 				stmt = conn.prepareStatement("delete from review where user_id = ? and presentation_id = ?");
 
-				stmt.setInt(1, userId);
-				stmt.setInt(2, preId);
+				stmt.setInt(1, updRev.getUser().getId());
+				stmt.setInt(2, pre.getId());
 
 				stmt.executeUpdate();
 

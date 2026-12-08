@@ -63,5 +63,21 @@ public class ReviewLogic {
 		dao.update(rev, pre);
 	}
 
+	
+	
+	public void deleteReview(int usrId, int preId) throws Exception {
+		
+		
+		Presentation pre = new Presentation();
+		pre.setId(preId);
+		
+		User usr = new User();
+		usr.setId(usrId);
+		
+		Review rev = new Review();
+		rev.setUser(usr);
+
+		dao.delete(rev, pre);
+	}
 
 }

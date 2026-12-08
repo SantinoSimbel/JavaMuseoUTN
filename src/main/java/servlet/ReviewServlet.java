@@ -11,6 +11,7 @@ import javax.servlet.http.HttpSession;
 
 import data.ReviewDAO;
 import entities.Review;
+import entities.User;
 import entities.UserSessionDTO;
 import data.PurchaseDAO;
 import entities.Presentation;
@@ -160,9 +161,9 @@ public class ReviewServlet extends HttpServlet {
 
 		try {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
-
-			ReviewDAO dao = new ReviewDAO();
-			dao.delete(userDTO.getId(), idPre);
+			
+			ReviewLogic log = new ReviewLogic();
+			log.deleteReview(userDTO.getId(), idPre);
 
 		} catch (NumberFormatException e) {
 			session.setAttribute("reviewErrorMessage", "El id de la presentación no es válido.");
