@@ -9,14 +9,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import data.ReviewDAO;
 import entities.Review;
-import entities.User;
 import entities.UserSessionDTO;
-import data.PurchaseDAO;
-import entities.Presentation;
-import entities.Purchase;
-import logic.PresentationLogic;
 import logic.ReviewLogic;
 
 
