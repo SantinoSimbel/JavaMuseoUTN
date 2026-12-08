@@ -3,8 +3,6 @@ package logic;
 
 import data.ExhibitionDAO;
 import entities.Exhibition;
-import entities.Item;
-import entities.Presentation;
 
 import java.time.*;
 import java.util.LinkedList;

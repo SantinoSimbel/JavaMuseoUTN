@@ -175,16 +175,17 @@ CREATE TABLE `review` (
   `presentation_id` int unsigned NOT NULL,
   `content` varchar(500) NULL,
   `score` decimal(2,1) NOT NULL,
+  `date_time` DATETIME NOT NULL,
   PRIMARY KEY (`user_id`,`presentation_id`),
   CONSTRAINT `fk_review_presentation` FOREIGN KEY (`presentation_id`) REFERENCES `presentation` (`event_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_review_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `review` (`user_id`, `presentation_id`, `content`, `score`) VALUES
-('2','6','¡Muy lindo todo!, super interctivo y se aprende demasiado.','4.5'),
-('4','6','','3'),
-('6','6','Super entretenido e interactivo, mi hija disfruto esta hermosa muestra.','5'),
-('5','6','Me pareció aburridisima. Mucha charla para mi gusto.','0.5');
+INSERT INTO `review` (`user_id`, `presentation_id`, `content`, `score`,`date_time`) VALUES
+('2','6','¡Muy lindo todo!, super interctivo y se aprende demasiado.','4.5','2026-09-02 13:55:20'),
+('4','6','','3','2026-09-02 15:53:11'),
+('6','6','Super entretenido e interactivo, mi hija disfruto esta hermosa muestra.','5','2026-09-03 13:05:20'),
+('5','6','Me pareció aburridisima. Mucha charla para mi gusto.','0.5','2026-09-04 12:32:11');
 
 
 

@@ -3,6 +3,7 @@
 <%@page import="entities.Presentation"%>
 <%@page import="entities.Item"%>
 <%@page import="java.util.LinkedList"%>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
@@ -17,6 +18,7 @@
     	Presentation pre = (Presentation) request.getAttribute("onePresentation"); 
     	Purchase pur = (Purchase) request.getAttribute("onePurchase");
     	Review rev = (Review) request.getAttribute("oneReview");
+    	LinkedList<Review> revs = (LinkedList<Review>) request.getAttribute("allReviews");
     	
     	String errorMessage = (String) request.getAttribute("errorMessage");
     	String purchaseErrorMessage = (String) request.getAttribute("purchaseErrorMessage");
@@ -268,7 +270,7 @@
 				<% } %>
 	
 				<!-- Mensaje si no hay reseñas -->
-				<% if (pre.getReviews() == null || pre.getReviews().isEmpty()){ %>
+				<% if (revs == null || revs.isEmpty()){ %>
 					<% if (pur == null){ %>
 						<div class="text-center text-muted mb-4">
 							<p>Todavía no hay reseñas disponibles</p>
@@ -281,7 +283,7 @@
 				<% } else { %>
 					<!-- Listado de Reseñas en Tarjetas (Estilo Grid similar a userList) -->
 					<div class="row g-4">
-						<% for (Review r : pre.getReviews()) { %>
+						<% for (Review r : revs) { %>
 							<div class="col-12 col-md-6 col-lg-4 d-flex align-items-stretch">
 								<div class="card w-100 shadow-sm d-flex flex-column justify-content-between">
 									<div class="card-body">
@@ -291,6 +293,9 @@
 											<span class="fw-bold text-secondary">
 												<i class="bi bi-person-circle"></i> <%= r.getUser().getFullName() %>
 											</span>
+											<div class="small text-muted">
+												    <%= r.getDateTime() != null ? r.getDateTime().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : " " %>
+											</div>
 										</div>
 	
 										<!-- Renderizado Dinámico de Estrellas con decimales -->
@@ -371,14 +376,7 @@
 				                	<%= pur == null ? 
 				                	"Cantidad de entradas a comprar:" : "Cantidad de nuevas entradas a comprar:" %>
 				                </label>
-				                <input type="number"
-				                	   id="quantity" 
-				                       name="quantity" 
-				                       class="form-control" 
-				                       value="1" 
-				                       min="1" 
-				                       max="<%= pre.getCapacity() %>" 
-				                       required>
+				                <input type="number" id="quantity" name="quantity" class="form-control" value="1" min="1"  max="<%= pre.getCapacity() %>"  required>
 				                       
 				                <p class="mt-3">
 				                	<%if (pur != null){ %>

@@ -1,5 +1,8 @@
 package logic;
 
+import java.time.*;
+import java.util.LinkedList;
+import java.util.Comparator;
 import entities.Review;
 import entities.User;
 import entities.Presentation;
@@ -9,25 +12,36 @@ import data.ReviewDAO;
 
 public class ReviewLogic {
 	
-	private PresentationLogic logPRe = new PresentationLogic();
+	private PresentationLogic logPre = new PresentationLogic();
 	private PurchaseDAO purDao = new PurchaseDAO();
 	private ReviewDAO dao = new ReviewDAO();
 	
-	public void addReview(Review rev, int idPre, int idUser) throws Exception{
+	
+	public LinkedList<Review> searchReviews(Presentation pre) throws Exception{
+		LinkedList<Review> reviews = new LinkedList<Review>();
 		
-		Presentation pre = new Presentation();
-		pre.setId(idPre);
-		pre = logPRe.getPresentation(pre);
+		if ("Terminado".equals(pre.getStatus())) {
+			
+			reviews = dao.searchByPresentation(pre);
+			reviews.sort(Comparator.comparing(Review::getDateTime).reversed());	
+		}
+		
+		return reviews;
+	}
+	
+	
+	public void addReview(Review rev) throws Exception{
+		
+		
+		Presentation pre = logPre.getPresentation(rev.getPresentation());
 		
 		if (!"Terminado".equals(pre.getStatus())) {
     		throw new Exception("No es posible realizar reseñas a presentaciones no terminadas.");
 		}
 		
-		User u = new User();
-		u.setId(idUser);
 		
 		Purchase pur = new Purchase();
-		pur.setUser(u);
+		pur.setUser(rev.getUser());
 		pur.setPresentation(pre);
 		
 		if (purDao.searchByUserAndPresentation(pur) == null) {
@@ -38,8 +52,8 @@ public class ReviewLogic {
     		throw new Exception("El puntaje no se encuentra en el rango valido");
 		}
 		
-		rev.setUser(u);
-		dao.add(rev, pre);
+		rev.setDateTime(LocalDateTime.now());
+		dao.add(rev);
 
 		
 	}
@@ -47,21 +61,17 @@ public class ReviewLogic {
 	
 	
 	
-	public void updateReview(Review rev, int idPre, int idUser) throws Exception {
+	public void updateReview(Review rev) throws Exception {
 		
 		if (!(rev.getScore() >= 0 && rev.getScore() <= 5)) { //utilizamos esta logica por si llega con valor NaN
 			throw new Exception("El puntaje no se encuentra en el rango valido");
 		}
 		
-		Presentation pre = new Presentation();
-		pre.setId(idPre);
-		
-		User u = new User();
-		u.setId(idUser);		
-		rev.setUser(u);
-
-		dao.update(rev, pre);
+		rev.setDateTime(LocalDateTime.now());
+		dao.update(rev);
 	}
+
+	
 
 
 }
