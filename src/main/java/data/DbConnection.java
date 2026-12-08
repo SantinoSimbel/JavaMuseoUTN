@@ -66,7 +66,7 @@ public class DbConnection {
     
     
     // abrir la conexión
-    public Connection getConnection() {
+    public Connection getConnection() throws SQLException {
 
         try {
             if (conn == null || conn.isClosed()) {
@@ -77,6 +77,7 @@ public class DbConnection {
         } catch (SQLException e) {
             System.err.println("Error al conectar con MySQL:");
             e.printStackTrace();
+            throw e;
         }
         return conn;
     }
