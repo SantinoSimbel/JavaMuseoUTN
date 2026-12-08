@@ -9,9 +9,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import entities.Presentation;
 import entities.Review;
+import entities.User;
 import entities.UserSessionDTO;
 import logic.ReviewLogic;
+import data.ReviewDAO;
 
 
 
@@ -82,13 +85,21 @@ public class ReviewServlet extends HttpServlet {
 
 		try {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
-
+			Presentation pre = new Presentation();
+			pre.setId(idPre);
+			
+			User u = new User();
+			u.setId(userDTO.getId());
+			
 			Review newRev = new Review();
+			newRev.setPresentation(pre);
+			newRev.setUser(u);
+			
 			newRev.setScore(Double.parseDouble(request.getParameter("score")));
 			newRev.setContent(request.getParameter("content"));
 
 			ReviewLogic log = new ReviewLogic();
-			log.addReview(newRev, idPre, userDTO.getId());
+			log.addReview(newRev);
 
 		} catch (NumberFormatException e) {
 			session.setAttribute("reviewErrorMessage", "Se ha detectado un valor numérico no válido.");
@@ -117,13 +128,21 @@ public class ReviewServlet extends HttpServlet {
 
 		try {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
-
+			Presentation pre = new Presentation();
+			pre.setId(idPre);
+			
+			User u = new User();
+			u.setId(userDTO.getId());
+			
 			Review updRev = new Review();
+			updRev.setPresentation(pre);
+			updRev.setUser(u);
+
 			updRev.setScore(Double.parseDouble(request.getParameter("score")));
 			updRev.setContent(request.getParameter("content"));
 
 			ReviewLogic log = new ReviewLogic();
-			log.updateReview(updRev, idPre, userDTO.getId());
+			log.updateReview(updRev);
 
 
 
@@ -155,9 +174,18 @@ public class ReviewServlet extends HttpServlet {
 
 		try {
 			idPre = Integer.parseInt(request.getParameter("presentationId"));
+			Presentation pre = new Presentation();
+			pre.setId(idPre);
 			
-			ReviewLogic log = new ReviewLogic();
-			log.deleteReview(userDTO.getId(), idPre);
+			User u = new User();
+			u.setId(userDTO.getId());
+			
+			Review rev = new Review();
+			rev.setPresentation(pre);
+			rev.setUser(u);
+			
+			ReviewDAO dao = new ReviewDAO();
+			dao.delete(rev);
 
 		} catch (NumberFormatException e) {
 			session.setAttribute("reviewErrorMessage", "El id de la presentación no es válido.");
