@@ -175,7 +175,7 @@ CREATE TABLE `review` (
   `presentation_id` int unsigned NOT NULL,
   `content` varchar(500) NULL,
   `score` decimal(2,1) NOT NULL,
-  `date_time` DATETIME,
+  `date_time` DATETIME NOT NULL,
   PRIMARY KEY (`user_id`,`presentation_id`),
   CONSTRAINT `fk_review_presentation` FOREIGN KEY (`presentation_id`) REFERENCES `presentation` (`event_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_review_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
