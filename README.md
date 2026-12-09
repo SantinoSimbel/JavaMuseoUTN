@@ -13,7 +13,9 @@ El sistema tiene 3 tipos de usuarios, los administradores, los invitados y los r
 
 ## Modelo
 
-[Imágen del Modelo](https://drive.google.com/file/d/1JlHYepIgV6Vz3JOAJYQTQy4ENsG2jMB9/view?usp=sharing)
+[Imágen del DER](https://app.diagrams.net/#G1JlHYepIgV6Vz3JOAJYQTQy4ENsG2jMB9#%7B%22pageId%22%3A%22mPVQp66F6cRcr7g4x_PU%22%7D)
+
+[Imágen del Modelo de dominio](https://app.diagrams.net/#G1JlHYepIgV6Vz3JOAJYQTQy4ENsG2jMB9#%7B%22pageId%22%3A%228pLNzfxWs3YJg0Fcpmpz%22%7D)
 
 [Documento de organizacion](https://docs.google.com/document/d/1ofofCWA-NhJqfKzBfnuxRcjVR1hn-_lQ-hIlwk1Gtow/edit?tab=t.0)
 
@@ -39,7 +41,7 @@ El sistema tiene 3 tipos de usuarios, los administradores, los invitados y los r
 |Nivel de acceso|Admin, Registrado, Invitado|
 |Manejo de errores|no requiere detalle|
 |requerimiento extra obligatorio (**)|Manejo de archivos|
-|publicar el sitio|no requiere detalle|
+|publicar el sitio|[Pagina publicada](https://p01--javamuseoutn--wgb9mgz5ltzt.code.run/JavaMuseoUTN/)|
 
 ### Requerimientos extra - AD
 |Requerimiento |Detalle/Listado de casos incluidos|
