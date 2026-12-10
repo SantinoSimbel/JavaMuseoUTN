@@ -17,8 +17,7 @@ El sistema tiene 3 tipos de usuarios, los administradores, los invitados y los r
 
 [Imágen del Modelo de dominio](https://app.diagrams.net/#G1JlHYepIgV6Vz3JOAJYQTQy4ENsG2jMB9#%7B%22pageId%22%3A%228pLNzfxWs3YJg0Fcpmpz%22%7D)
 
-[Documento de organizacion](https://docs.google.com/document/d/1ofofCWA-NhJqfKzBfnuxRcjVR1hn-_lQ-hIlwk1Gtow/edit?tab=t.0)
-
+[Video de la pagina](https://drive.google.com/file/d/1OkzGdgQ5qQop2Bfsqxe5dCeh0c0oxXwF/view?usp=drive_link)
 
 
 ## Requerimientos
