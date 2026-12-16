@@ -3,6 +3,8 @@ package logic;
 import data.PresentationDAO;
 import data.PurchaseDAO;
 import entities.Presentation;
+import entities.Purchase;
+
 import java.time.*;
 import java.util.Comparator;
 import java.util.LinkedList;
@@ -100,6 +102,19 @@ public class PresentationLogic extends EventLogic {
 		}
 		if (newPresentation.getPrice().intValue() <= 0.00){
 			throw new Exception("El precio no puede ser menor o igual a 0.");
+		}
+		
+		//nuevo cupo no puede ser menor que las entradas ya vendidas:
+		LinkedList<Purchase> purchases = purDao.searchAllByPresentation(newPresentation);
+		
+		int ticketsSold = 0;
+		
+		for (Purchase pur : purchases) {
+			ticketsSold += pur.getQuantity();
+		}
+		
+		if (newPresentation.getCapacity() < ticketsSold) {
+			throw new Exception("El cupo no puede ser menor a la cantidad de entradas ya vendidas: " + ticketsSold);
 		}
 		
 		daoEv.update(newPresentation);		
